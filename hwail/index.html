@@ -2,8 +2,9 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
-<meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#F7F5F0">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>화일빌딩 240억</title>
 <meta property="og:type" content="website">
@@ -31,13 +32,13 @@
     Ground: #F7F5F0 warm alabaster · Ink: #181D26 · Accent: #B81D33 (ERA crimson) & #1B2848 (ERA navy).
   */
   :root {
-    color-scheme: light only;
-    --bg: #F7F5F0;
+    color-scheme: light !important;
+    --bg: #FFFFFF;
     --surface: #FFFFFF;
     --ink: #181D26;
     --ink-2: #4B5362;
     --ink-3: #767E8C;
-    --line: #E4DFD5;
+    --line: #E6E8EE;
     --navy: #1B2848;
     --crimson: #B81D33;
     --crimson-soft: #F9EBED;
@@ -47,7 +48,7 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; background: #F7F5F0; color-scheme: light only; }
+  html { scroll-behavior: smooth; background: #FFFFFF; color-scheme: light !important; }
   body {
     background: var(--bg);
     color: var(--ink);
@@ -62,7 +63,7 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    background: rgba(247, 245, 240, 0.92);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
@@ -284,13 +285,13 @@
     overflow: hidden;
   }
   .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .spec-table tr { border-bottom: 1px solid #EFECE6; }
+  .spec-table tr { border-bottom: 1px solid #ECEEF2; }
   .spec-table tr:last-child { border-bottom: none; }
   .spec-table th {
     text-align: left;
     padding: 11px 14px;
     width: 34%;
-    background: #FAF8F4;
+    background: #F6F7FA;
     color: var(--ink-2);
     font-weight: 600;
     font-size: 13px;
@@ -304,7 +305,7 @@
   /* Map toggle */
   .seg {
     display: inline-flex;
-    background: #EAE5DC;
+    background: #EEF0F4;
     border-radius: 10px;
     padding: 4px;
     gap: 4px;
@@ -380,7 +381,7 @@
   .floor-table th:nth-child(3), .floor-table td:nth-child(3) { text-align: right; }
   .floor-table td {
     padding: 11px 12px;
-    border-bottom: 1px solid #EFECE6;
+    border-bottom: 1px solid #ECEEF2;
     font-weight: 600;
   }
   .floor-table tr.total td {
