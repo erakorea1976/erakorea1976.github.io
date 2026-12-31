@@ -297,6 +297,7 @@
     width: 100%;
   }
   .d-hero .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .d-hero .cover.photo { aspect-ratio: 16 / 10; max-height: none; }
   .d-hero .cover .tag {
     position: absolute;
     top: 12px;
@@ -607,7 +608,7 @@
     <h1>ERA 코리아<br>전속 물건</h1>
     <p class="hero-sub">강남·서초 주요 권역 <strong>전속 매물 12건</strong> · 2026년 12월 안내문 기준 호가</p>
     <div class="hero-note">
-      <span>사진은 매도인 요청으로 공개하지 않습니다. 대신 <b>위치 지도 · 공개 스펙 · 주변 실거래 숫자</b>로 정리했습니다. 카드를 누르면 상세 내용이 열립니다.</span>
+      <span>카드를 누르면 <b>건물 외관 사진 · 위치 지도 · 상세 스펙 · 주변 실거래</b>를 한눈에 볼 수 있습니다.</span>
     </div>
   </section>
 
@@ -656,11 +657,14 @@
         id / name / dong / jibun / road / price / oneLiner / metrics / specs / points 를 고칩니다.
      2) img/ 폴더에 메인 맵을 map_<id>.jpg(960×560), 썸네일을 map_<id>_thumb.jpg(480×280)로 넣습니다.
         (map 필드를 비우면 지도 없이 카드가 만들어집니다.)
-     3) mini-app update 를 실행하면 홈 화면 카드와 상세 화면이 자동으로 갱신됩니다.
+     3) 건물 외관 사진이 있으면 img/photo_<id>.jpg(가로 최대 960px)로 넣고 객체에 photo: 'img/photo_<id>.jpg' 를 추가합니다.
+        (photo 가 있으면 카드 썸네일과 상세 상단 커버에 사진이 먼저 표시되고, 위치 지도는 상세 화면에 그대로 남습니다.)
+     4) mini-app update 를 실행하면 홈 화면 카드와 상세 화면이 자동으로 갱신됩니다.
    ============================================================ */
 const PROPERTIES = [
   {
     id: 'mr', name: '미래빌딩', dong: '잠원동', region: '서초',
+    photo: 'img/photo_mr.jpg',
     jibun: '잠원동 36-14', road: '강남대로 565', price: 870,
     tag: '강남대로 코너', hot: false, flag: '',
     oneLiner: '논현역 도보 1분 더블역세권 · 강남대로 코너 · 가중평균 용적률 약 479% 신축 가능',
@@ -693,6 +697,7 @@ const PROPERTIES = [
   },
   {
     id: 'dy', name: '동양빌딩', dong: '논현동', region: '강남',
+    photo: 'img/photo_dy.jpg',
     jibun: '논현동 200-6', road: '봉은사로 105', price: 760,
     tag: '신논현역 1분', hot: false, flag: '',
     oneLiner: '신논현역 1분 초역세권 · 지하 3층~지상 8층 · 만실 · 용적률 421% 확장 여지',
@@ -729,6 +734,7 @@ const PROPERTIES = [
   },
   {
     id: 'dv', name: '디자인벤처스', dong: '논현동', region: '강남',
+    photo: 'img/photo_dv.jpg',
     jibun: '논현동 125', road: '학동로 130', price: 670,
     tag: '전속만료 임박', hot: true, flag: '2027년 1월 전속 만료 예정',
     oneLiner: '가구거리 대로변 · 용적률 399.89% · 맞은편 신세계 20층 복합개발',
@@ -758,6 +764,7 @@ const PROPERTIES = [
   },
   {
     id: 'wb', name: 'W빌딩', dong: '논현동', region: '강남',
+    photo: 'img/photo_wb.jpg',
     jibun: '논현동 122-5', road: '', price: 630,
     tag: '2023년 신축', hot: false, flag: '',
     oneLiner: '논현역 3분 · 2023년 준공 신축 · 7층 공실 · 수익률 약 2.4%',
@@ -787,6 +794,7 @@ const PROPERTIES = [
   },
   {
     id: 'yb', name: '연빌딩', dong: '논현동', region: '강남',
+    photo: 'img/photo_yb.jpg',
     jibun: '논현동 125-2', road: '학동로 138', price: 520,
     tag: '전층 공실', hot: false, flag: '',
     oneLiner: '신축부지 · 전층 공실 즉시 입주 · 맞은편 신세계 20층 복합개발',
@@ -828,6 +836,7 @@ const PROPERTIES = [
   },
   {
     id: 'ss', name: '신사동 535-12 (에잇세컨즈)', dong: '신사동', region: '강남',
+    photo: 'img/photo_ss.jpg',
     jibun: '신사동 535-12', road: '강남대로156길 49', price: 400,
     tag: '가로수길', hot: false, flag: '',
     oneLiner: '가로수길 메인 · 신사역 6분 더블역세권 · 에잇세컨즈 사옥 운영 중',
@@ -857,6 +866,7 @@ const PROPERTIES = [
   },
   {
     id: 'lx', name: '라닉스빌딩', dong: '논현동', region: '강남',
+    photo: 'img/photo_lx.jpg',
     jibun: '논현동 83-25·83-26', road: '언주로135길 25', price: 290,
     tag: '400억 → 290억', hot: true, flag: '400억원 → 290억원 인하',
     oneLiner: '학동역 3분 · 전층 공실 사옥용 · 2022년 전체 리모델링 · 한 층 90평↑',
@@ -888,6 +898,7 @@ const PROPERTIES = [
   },
   {
     id: 'ys', name: '예송빌딩', dong: '청담동', region: '강남',
+    photo: 'img/photo_ys.jpg',
     jibun: '청담동 6-12', road: '삼성로 773', price: 230,
     tag: '급매', hot: true, flag: '급매 · 가격 협의 가능',
     oneLiner: '삼성로 대로변 코너 · 의원 운영 중 · 명도·리스백 협의 가능',
@@ -919,6 +930,7 @@ const PROPERTIES = [
   },
   {
     id: 'pn', name: '포나인빌딩', dong: '신사동', region: '강남',
+    photo: 'img/photo_pn.jpg',
     jibun: '신사동 652-9·666-24', road: '', price: 220,
     tag: '급매', hot: true, flag: '급매 · 매가 인하',
     oneLiner: '압구정로데오역 5분 · 도산대로 이면 코너 · 1층만 명도 협의',
@@ -949,6 +961,7 @@ const PROPERTIES = [
   },
   {
     id: 'gm', name: '구목빌딩', dong: '역삼동', region: '강남',
+    photo: 'img/photo_gm.jpg',
     jibun: '역삼동 700-32', road: '언주로94길 15', price: 220,
     tag: '원가 이하 급매', hot: true, flag: '원가 이하 급매',
     oneLiner: '선릉역 7분 · 테헤란로 이면 · 25년 1월 대수선 · 4층 외 전층 임대',
@@ -980,6 +993,7 @@ const PROPERTIES = [
   },
   {
     id: 'gd', name: '근도빌딩', dong: '역삼동', region: '강남',
+    photo: 'img/photo_gd.jpg',
     jibun: '역삼동 726-1', road: '', price: 210,
     tag: '전층 만실', hot: false, flag: '급매',
     oneLiner: '역삼역 1번 출구 도보 2분 · 전층 만실 · 수익률 약 2.7%',
@@ -1011,6 +1025,7 @@ const PROPERTIES = [
   },
   {
     id: 'mb', name: '미바빌딩', dong: '역삼동', region: '강남',
+    photo: 'img/photo_mb.jpg',
     jibun: '역삼동 728-18', road: '역삼로25길 16-7', price: 160,
     tag: '수익률 3.58%', hot: false, flag: '',
     oneLiner: '2023년 신축 수익형 · 수익률 3.58% · 역삼역 도보 7분',
@@ -1080,9 +1095,11 @@ function renderList() {
     btn.className = 'p-card';
     btn.setAttribute('aria-label', p.name + ' ' + priceText(p.price) + ' 상세 보기');
     const addr = (p.road ? p.road + ' · ' : '') + p.jibun;
+    const thumbSrc = p.photo ? p.photo : mapThumb(p);
+    const thumbAlt = p.photo ? p.name + ' 건물 외관' : p.name + ' 위치 지도';
     btn.innerHTML =
       '<div class="thumb">' +
-        '<img src="' + mapThumb(p) + '" alt="' + esc(p.name) + ' 위치 지도" loading="lazy">' +
+        '<img src="' + thumbSrc + '" alt="' + esc(thumbAlt) + '" loading="lazy">' +
         '<span class="tag' + (p.hot ? ' hot' : '') + '">' + esc(p.tag) + '</span>' +
       '</div>' +
       '<div class="body">' +
@@ -1127,6 +1144,7 @@ function renderDetail(p) {
   let html = '';
 
   html += '<div class="d-hero">';
+  if (p.photo) html += '  <div class="cover photo"><img src="' + p.photo + '" alt="' + esc(p.name) + ' 건물 외관"></div>';
   html += '  <div class="d-head">';
   html += '    <span class="d-tag">' + esc(p.tag) + '</span>';
   html += '    <h1>' + esc(p.name) + '</h1>';
