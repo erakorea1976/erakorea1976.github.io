@@ -2,6 +2,8 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#F7F5F0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>화일빌딩 240억</title>
 <meta property="og:type" content="website">
@@ -29,6 +31,7 @@
     Ground: #F7F5F0 warm alabaster · Ink: #181D26 · Accent: #B81D33 (ERA crimson) & #1B2848 (ERA navy).
   */
   :root {
+    color-scheme: light only;
     --bg: #F7F5F0;
     --surface: #FFFFFF;
     --ink: #181D26;
@@ -39,12 +42,12 @@
     --crimson: #B81D33;
     --crimson-soft: #F9EBED;
     --navy-soft: #EDF0F6;
-    --serif: 'Hahmlet', Georgia, serif;
-    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    --serif: 'NanumSquareNeoBold', 'NanumSquareNeo', 'Pretendard', sans-serif;
+    --sans: 'NanumSquareNeo', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; background: #F7F5F0; color-scheme: light only; }
   body {
     background: var(--bg);
     color: var(--ink);
@@ -589,6 +592,7 @@
   .mobile-bar .info { background: #fff; color: var(--navy); }
   @media (min-width: 820px) { .mobile-bar { display: none; } }
 </style>
+<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square-neo.css">
 </head>
 <body>
 
