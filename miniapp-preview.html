@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ERA 전속물건</title>
+<style>
+
+  :root {
+    color-scheme: light !important;
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --ink: #181D26;
+    --ink-2: #4B5362;
+    --ink-3: #69707D;
+    --line: #E6E8EE;
+    --navy: #1B2848;
+    --crimson: #B81D33;
+    --crimson-deep: #981727;
+    --crimson-soft: #F9EBED;
+    --navy-soft: #EDF0F6;
+    --serif: 'NanumSquareNeoBold', 'NanumSquareNeo', 'Pretendard', sans-serif;
+    --sans: 'NanumSquareNeo', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: #FFFFFF; color-scheme: light !important; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button { font-family: inherit; }
+  a { -webkit-tap-highlight-color: rgba(184,29,51,0.12); }
+
+  /* Top bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(247, 245, 240, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.02em;
+    min-width: 0;
+  }
+  .brand img { background:#FFFFFF; padding:3px 6px; border-radius:6px; height: 26px; width: auto; display: block; flex: 0 0 auto; }
+  .brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 12px 0 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .topbar .back-btn:active { background: #EFECE5; }
+  .topbar .top-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+  /* Hero */
+  .hero { max-width: 1080px; margin: 0 auto; padding: 26px 18px 22px; }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--crimson);
+    letter-spacing: 0.02em;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 6vw, 42px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .hero-sub { margin-top: 10px; font-size: 15px; color: var(--ink-2); }
+  .hero-sub strong { color: var(--ink); font-weight: 700; }
+  .hero-note {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: var(--navy-soft);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--navy);
+    line-height: 1.55;
+  }
+  .hero-note b { font-weight: 800; }
+
+  /* Filter chips */
+  .filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 18px 14px;
+    max-width: 1080px;
+    margin: 0 auto;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .chip:active { opacity: 0.85; }
+
+  /* Property list */
+  .list-count {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 18px 10px;
+    font-size: 13px;
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+  .cards {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 18px 30px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .cards { grid-template-columns: 1fr 1fr; gap: 18px; }
+  }
+  .p-card {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 0;
+    cursor: pointer;
+    color: var(--ink);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .p-card:active { transform: scale(0.99); }
+  @media (hover: hover) { .p-card:hover { box-shadow: 0 6px 20px rgba(24,29,38,0.08); } }
+  .p-card .thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #E8E4DC;
+    overflow: hidden;
+  }
+  .p-card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .p-card .tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(27,40,72,0.92);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+  .p-card .tag.hot { background: var(--crimson); }
+  .p-card .body { padding: 14px 16px 16px; }
+  .p-card .name-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .p-card h2 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .p-card .price {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--crimson);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .p-card .addr { margin-top: 3px; font-size: 13px; color: var(--ink-2); font-weight: 500; }
+  .p-card .one-liner {
+    margin-top: 9px;
+    font-size: 13.5px;
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .p-card .meta {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .p-card .meta span {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--navy-soft);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  /* ===== Detail view ===== */
+  #detailView { display: none; }
+  body.show-detail #listView { display: none; }
+  body.show-detail #detailView { display: block; }
+  body.show-detail .list-only { display: none; }
+
+  .d-hero { max-width: 1080px; margin: 0 auto; padding: 16px 18px 6px; }
+  .d-hero .cover {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #E8E4DC;
+    aspect-ratio: 16 / 8;
+    max-height: 420px;
+    width: 100%;
+  }
+  .d-hero .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .d-hero .cover.photo { aspect-ratio: 16 / 10; max-height: none; }
+  .d-hero .cover .tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(27,40,72,0.92);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .d-hero .cover .tag.hot { background: var(--crimson); }
+  .d-hero .cover .credit {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background: rgba(255,255,255,0.88);
+    color: var(--ink-2);
+    font-size: 10.5px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .d-tag {
+    display: inline-block;
+    background: var(--navy-soft);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .d-head { margin-top: 18px; }
+  .d-head h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 6vw, 38px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  .d-head .addr { margin-top: 6px; font-size: 15px; color: var(--ink-2); font-weight: 500; }
+  .price-block {
+    margin-top: 16px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .price-flag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--crimson);
+    background: var(--crimson-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .price-main {
+    font-size: clamp(32px, 7vw, 42px);
+    font-weight: 800;
+    color: var(--crimson);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .price-main span { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-left: 6px; letter-spacing: -0.01em; }
+  .price-sub {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .price-sub strong { color: var(--ink); font-weight: 700; }
+
+  .metrics-strip {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  @media (min-width: 680px) { .metrics-strip { max-width: 640px; } }
+  .metric-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 10px;
+    min-width: 0;
+  }
+  .metric-box .k { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+  .metric-box .v { font-size: 13.5px; color: var(--ink); font-weight: 800; margin-top: 2px; letter-spacing: -0.02em; line-height: 1.35; word-break: keep-all; }
+
+  .d-section { max-width: 1080px; margin: 0 auto; padding: 26px 18px 0; }
+  .d-section + .d-section { margin-top: 8px; }
+  .sec-head { margin-bottom: 12px; }
+  .sec-head h2 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .sec-head p { margin-top: 3px; font-size: 13px; color: var(--ink-2); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .spec-table tr { border-bottom: 1px solid #ECEEF2; }
+  .spec-table tr:last-child { border-bottom: none; }
+  .spec-table th {
+    text-align: left;
+    padding: 10px 14px;
+    width: 36%;
+    background: #F6F7FA;
+    color: var(--ink-2);
+    font-weight: 600;
+    font-size: 13px;
+    vertical-align: top;
+  }
+  .spec-table td { padding: 10px 14px; color: var(--ink); font-weight: 600; word-break: keep-all; }
+
+  .points { list-style: none; display: grid; gap: 8px; }
+  .points li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+  .points li .num {
+    flex: 0 0 auto;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--crimson);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .map-frame {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .map-frame img { width: 100%; height: auto; display: block; }
+  .caption { margin-top: 6px; font-size: 12px; color: var(--ink-3); line-height: 1.5; }
+  .map-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-outline {
+    min-height: 46px;
+    padding: 0 16px;
+    border-radius: 10px;
+    border: 1px solid #C9C3B8;
+    background: transparent;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn-outline:active { background: #EFECE5; }
+
+  .comps { display: grid; gap: 8px; }
+  .comp {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .comp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .comp-top .cname { font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; }
+  .comp-top .camt { font-size: 15px; font-weight: 800; color: var(--crimson); white-space: nowrap; }
+  .comp .cmeta { margin-top: 4px; font-size: 12.5px; color: var(--ink-2); font-weight: 500; line-height: 1.5; }
+  .comp-note {
+    margin-top: 8px;
+    background: var(--navy-soft);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 13px;
+    color: var(--navy);
+    font-weight: 700;
+    line-height: 1.55;
+  }
+
+  /* Contact */
+  .contact {
+    background: var(--navy);
+    color: #fff;
+    padding: 32px 18px calc(88px + env(safe-area-inset-bottom));
+    margin-top: 32px;
+    border-radius: 20px 20px 0 0;
+  }
+  .contact-inner { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 760px) { .contact-inner { grid-template-columns: 1.1fr 0.9fr; align-items: center; } }
+  .contact-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .contact-brand .logo-bg { background: #fff; padding: 5px 9px; border-radius: 8px; display: inline-flex; }
+  .contact-brand img { height: 24px; display: block; }
+  .contact h2 { font-family: var(--serif); font-size: 22px; font-weight: 700; }
+  .contact .person { margin-top: 6px; font-size: 15px; color: #DCE2EE; font-weight: 600; }
+  .contact-btns { display: grid; gap: 10px; }
+  .c-btn {
+    min-height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    gap: 10px;
+  }
+  .c-btn.primary { background: #fff; color: var(--navy); }
+  .c-btn.secondary { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+  .c-btn:active { opacity: 0.88; }
+  .legal {
+    max-width: 1080px;
+    margin: 22px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    font-size: 11px;
+    color: #B4BED2;
+    line-height: 1.65;
+  }
+
+  /* Mobile bottom CTA */
+  .mobile-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 50;
+    background: rgba(27, 40, 72, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 10px;
+  }
+  .mobile-bar a {
+    flex: 1;
+    min-height: 46px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .mobile-bar .call { background: var(--crimson); color: #fff; }
+  .mobile-bar .map { background: #fff; color: var(--navy); }
+  .mobile-bar .list-btn { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+  @media (min-width: 820px) { .mobile-bar { display: none; } }
+
+  .empty { padding: 30px 18px; text-align: center; color: var(--ink-2); font-size: 14px; }
+
+
+/* ============================================================
+   Shared multi-page additions (ERA 홈페이지 메뉴 개편)
+   ============================================================ */
+
+/* Top bar — white + menu nav */
+.topbar { background: rgba(255,255,255,0.96); }
+.topbar-inner {
+  flex-wrap: wrap;
+  row-gap: 8px;
+  padding: 10px 18px 8px;
+}
+.brand { order: 1; }
+.topbar .top-cta { order: 2; margin-left: auto; }
+.nav {
+  order: 3;
+  flex: 1 0 100%;
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.nav a {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav a.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+.nav a:active { opacity: 0.85; }
+@media (min-width: 860px) {
+  .topbar-inner { flex-wrap: nowrap; padding: 10px 18px; }
+  .nav { order: 2; flex: 0 1 auto; gap: 4px; margin-left: auto; }
+  .nav a { flex: 0 0 auto; min-height: 40px; padding: 0 16px; border-color: transparent; background: transparent; }
+  @media (hover: hover) { .nav a:hover { background: var(--navy-soft); } }
+  .nav a.active { background: var(--navy); color: #fff; }
+  .topbar .top-cta { order: 3; margin-left: 4px; }
+}
+
+/* Director strip (상단 두 이사 병기) */
+.director-bar { background: #fff; border-bottom: 1px solid var(--line); }
+.director-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 8px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  font-weight: 600;
+  word-break: keep-all;
+}
+.director-inner b { color: var(--ink); font-weight: 800; margin-right: 4px; }
+.director-inner a { color: var(--ink-2); text-decoration: none; }
+
+/* Page hero shared */
+.page-hero { max-width: 1080px; margin: 0 auto; padding: 24px 18px 12px; }
+.page-hero .hero-eyebrow { margin-bottom: 8px; }
+.page-hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(26px, 5.4vw, 38px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.page-hero .hero-sub { margin-top: 8px; font-size: 14.5px; color: var(--ink-2); }
+.page-hero .hero-sub strong { color: var(--ink); font-weight: 700; }
+
+/* Home — menu grid */
+.menu-grid {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 4px 18px 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (min-width: 760px) { .menu-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 15px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  min-height: 112px;
+}
+.menu-card .kicker { font-size: 11px; font-weight: 800; color: var(--crimson); letter-spacing: 0.02em; }
+.menu-card h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+.menu-card p { font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.45; word-break: keep-all; }
+.menu-card .go { margin-top: auto; font-size: 12px; font-weight: 800; color: var(--navy); }
+.menu-card:active { background: #F6F7FA; }
+@media (hover: hover) { .menu-card:hover { box-shadow: 0 6px 20px rgba(24,29,38,0.08); } }
+
+.home-sec { max-width: 1080px; margin: 0 auto; padding: 26px 18px 0; }
+.home-sec .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.home-sec .sec-head .more { font-size: 12.5px; font-weight: 700; color: var(--navy); text-decoration: none; white-space: nowrap; }
+.home-sec .cards { padding: 12px 0 0; }
+a.p-card { text-decoration: none; }
+.home-lease {
+  max-width: 1080px;
+  margin: 8px auto 0;
+  padding: 0 18px;
+}
+.lease-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.lease-strip .ls-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.lease-strip .ls-sub { font-size: 12.5px; color: var(--ink-2); font-weight: 600; }
+.lease-strip .ls-go { font-size: 12.5px; font-weight: 800; color: var(--navy); white-space: nowrap; }
+.lease-strip:active { background: #F6F7FA; }
+
+/* Lease page */
+.lease-nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2px 18px 14px;
+  scrollbar-width: none;
+}
+.lease-nav::-webkit-scrollbar { display: none; }
+.lease {
+  max-width: 1080px;
+  margin: 0 auto 34px;
+  padding: 0 18px;
+  scroll-margin-top: 120px;
+}
+.lease-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  overflow: hidden;
+}
+.lease-top { display: grid; grid-template-columns: 1fr; }
+@media (min-width: 820px) {
+  .lease-top { grid-template-columns: 1.02fr 0.98fr; align-items: stretch; }
+}
+.lease-photo { background: #F6F7FA; display: flex; align-items: center; justify-content: center; }
+.lease-photo img { width: 100%; height: auto; display: block; }
+.lease-side { padding: 18px 18px 6px; }
+@media (min-width: 820px) { .lease-side { padding: 20px 22px 8px; } }
+.lease-head { padding: 18px 18px 0; }
+@media (min-width: 820px) { .lease-head { padding: 20px 22px 0; } }
+.lease-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.badge {
+  display: inline-block;
+  background: var(--navy-soft);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.badge.red { background: var(--crimson-soft); color: var(--crimson); }
+.badge.solid { background: var(--navy); color: #fff; }
+.lease-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(24px, 5vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.lease-head h2 .sub { font-size: 0.55em; font-weight: 700; color: var(--ink-2); letter-spacing: -0.01em; }
+.lease-head .addr { margin-top: 5px; font-size: 14.5px; color: var(--ink-2); font-weight: 500; }
+.lease-side .metrics-strip { margin-top: 0; }
+@media (min-width: 680px) { .lease-side .metrics-strip { max-width: none; } }
+.lease-side .side-title {
+  font-size: 12px; font-weight: 800; color: var(--crimson); letter-spacing: 0.02em;
+  margin: 16px 0 8px;
+}
+.lease-side .points li { font-size: 13.5px; padding: 10px 12px; }
+.lease-body { padding: 4px 18px 20px; }
+@media (min-width: 820px) { .lease-body { padding: 4px 22px 24px; } }
+.lease-body .d-section { max-width: none; padding: 22px 0 0; }
+.lease-body .sec-head h2 { font-size: 20px; }
+
+/* Rent / spec tables (가로 스크롤) */
+.table-scroll {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.rent-table { width: 100%; border-collapse: collapse; font-size: 12.5px; white-space: nowrap; }
+.rent-table th, .rent-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #ECEEF2;
+  text-align: right;
+  color: var(--ink);
+  font-weight: 600;
+}
+.rent-table thead th {
+  background: #F6F7FA;
+  color: var(--ink-2);
+  font-weight: 700;
+  font-size: 11.5px;
+  text-align: right;
+  line-height: 1.35;
+}
+.rent-table thead th small { display: block; font-weight: 600; font-size: 10.5px; color: var(--ink-3); }
+.rent-table th:first-child, .rent-table td:first-child { text-align: left; }
+.rent-table td:first-child { font-weight: 800; }
+.rent-table tbody tr:last-child td { border-bottom: none; }
+.rent-table tr.total td { background: #F6F7FA; font-weight: 800; border-top: 1px solid var(--line); }
+.rent-table td.done { text-align: center; color: var(--ink-3); background: #FAFAFC; font-weight: 700; }
+.table-hint { margin-top: 6px; font-size: 11.5px; color: var(--ink-3); }
+.lease-map .map-frame img { max-height: 470px; object-fit: contain; background: #fff; }
+.lease-note {
+  margin-top: 12px;
+  background: var(--navy-soft);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--navy);
+  font-weight: 700;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+/* Cases page */
+.case-filters { max-width: 1080px; margin: 0 auto; padding: 2px 18px 0; }
+.case-filter-row { display: flex; align-items: center; gap: 8px; padding: 4px 0 10px; }
+.case-filter-row .fl-label {
+  flex: 0 0 auto; width: 44px; font-size: 12px; font-weight: 800; color: var(--ink-3);
+}
+.case-filter-row .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.case-filter-row .chips::-webkit-scrollbar { display: none; }
+.case-filter-row .chip { min-height: 38px; padding: 0 13px; font-size: 12.5px; }
+.cases-count { max-width: 1080px; margin: 0 auto; padding: 2px 18px 10px; font-size: 13px; color: var(--ink-3); font-weight: 600; }
+.cases-wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px 30px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 760px) { .cases-wrap { grid-template-columns: 1fr 1fr; gap: 12px; } }
+.case {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  padding: 13px 15px 12px;
+}
+.case-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.case-top .cname { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.case-top .cname .road { font-weight: 600; color: var(--ink-2); font-size: 12px; margin-left: 4px; }
+.case-top .camt { font-size: 16px; font-weight: 800; color: var(--crimson); white-space: nowrap; }
+.case .cline { margin-top: 5px; font-size: 12.5px; color: var(--ink-2); font-weight: 600; line-height: 1.55; word-break: keep-all; }
+.case .cline strong { color: var(--ink); font-weight: 800; }
+.case .cunit { margin-top: 4px; font-size: 12px; color: var(--ink-2); font-weight: 600; line-height: 1.5; }
+.case .csrc { margin-top: 7px; padding-top: 7px; border-top: 1px dashed #E3E6ED; font-size: 10.5px; color: var(--ink-3); font-weight: 600; line-height: 1.45; word-break: keep-all; }
+.case .note { display: inline-block; margin-left: 4px; font-size: 11px; font-weight: 700; color: var(--navy); }
+.cases-empty { padding: 30px 0; text-align: center; color: var(--ink-2); font-size: 14px; }
+
+/* News page */
+.news-intro { max-width: 1080px; margin: 0 auto; padding: 4px 18px 8px; display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 820px) { .news-intro { grid-template-columns: 1.1fr 0.9fr; } }
+.news-intro .card { padding: 16px 18px; }
+.news-intro h2 { font-family: var(--serif); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+.news-intro p { font-size: 13.5px; color: var(--ink); font-weight: 600; line-height: 1.65; word-break: keep-all; }
+.news-intro .small { font-size: 12px; color: var(--ink-2); font-weight: 600; line-height: 1.65; }
+.news-list { max-width: 1080px; margin: 0 auto; padding: 22px 18px 10px; display: grid; gap: 16px; }
+.news-article { border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden; }
+.news-article .cover { position: relative; background: #F6F7FA; aspect-ratio: 16 / 9; overflow: hidden; }
+.news-article .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.news-article .cover .cat {
+  position: absolute; left: 12px; top: 12px;
+  background: rgba(27,40,72,0.92); color: #fff; font-size: 11.5px; font-weight: 800;
+  padding: 5px 10px; border-radius: 999px;
+}
+.news-article .body { padding: 16px 18px 18px; }
+.news-article .meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--ink-3); font-weight: 700; }
+.news-article h2 {
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: clamp(20px, 4.4vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+  word-break: keep-all;
+}
+.news-article .summary { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 5px; }
+.news-article .summary li { font-size: 14px; color: var(--ink); font-weight: 600; line-height: 1.6; word-break: keep-all; }
+.news-gallery { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.news-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; background: #F6F7FA; }
+.news-article .actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.news-article .credit { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+
+/* Utility */
+.section-gap { height: 8px; }
+.nowrap { white-space: nowrap; }
+@media (max-width: 480px) {
+  .director-inner { font-size: 11px; padding: 7px 18px; }
+  .topbar .top-cta { padding: 0 12px; font-size: 12.5px; }
+}
+
+
+/* ===== Mini-app additions ===== */
+.topbar .nav button {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.topbar .nav button.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+@media (min-width: 860px) {
+  .topbar .nav button { flex: 0 0 auto; min-height: 40px; padding: 0 16px; border-color: transparent; background: transparent; }
+  .topbar .nav button.active { background: var(--navy); color: #fff; }
+}
+.view { display: none; }
+.view.active { display: block; }
+body.show-detail #appFooter { display: none; }
+.sale-toolbar { max-width: 1080px; margin: 0 auto; padding: 14px 18px 0; }
+.sale-toolbar .back-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  padding: 0 14px 0 10px; border: 1px solid var(--line); background: #fff;
+  color: var(--ink); border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer;
+}
+.lease-nav .chip { text-decoration: none; display: inline-flex; align-items: center; }
+a.lease-strip, a.menu-card, .p-card { -webkit-tap-highlight-color: rgba(27,40,72,0.12); }
+/* mini-app: touch hover off, keep white */
+@media (hover: hover) { .topbar .nav button:hover { background: var(--navy-soft); } .topbar .nav button.active:hover { background: var(--navy); } }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#" id="brandHome">
+      <img src="img/era_logo.png" alt="ERA Korea">
+      <span>ERA KOREA</span>
+    </a>
+    <nav class="nav" id="navTabs" aria-label="주요 메뉴">
+      <button type="button" data-view="lease">임대</button>
+      <button type="button" data-view="sale" class="active" aria-current="page">매매</button>
+      <button type="button" data-view="cases">거래사례</button>
+      <button type="button" data-view="news">ERA 소식</button>
+    </nav>
+    <a class="top-cta" href="tel:0260035064">02-6003-5064</a>
+  </div>
+</header>
+<div class="director-bar">
+  <div class="director-inner">
+    <span><b>정석용 Director</b>02.2222.6091 / 010.2969.7774 · <a href="mailto:syj76@erakorea.com">syj76@erakorea.com</a></span>
+    <span><b>송민희 Director</b>02.6003.5064 / 010.9035.4048 · <a href="mailto:smh20235@erakorea.com">smh20235@erakorea.com</a></span>
+  </div>
+</div>
+
+<main>
+  <section class="view" id="view-lease" aria-label="임대">
+  <section class="page-hero">
+    <div class="hero-eyebrow">ERA KOREA · LEASING</div>
+    <h1>임대 전속 물건</h1>
+    <p class="hero-sub">2026년 12월 전속 안내문 LEASING <strong>4건</strong> — 정우빌딩(사옥) · 미래빌딩 · 디와이빌딩 · 735타워</p>
+    <div class="hero-note">
+      <span>층별 임대면적·보증금·임대료·관리비는 <b>2026년 12월 전속물건 안내문</b> 기준입니다. 사진과 위치 지도도 안내문에서 그대로 옮겼습니다.</span>
+    </div>
+  </section>
+
+  <nav class="lease-nav" aria-label="임대 물건 바로가기">
+<a class="chip" href="#jungwoo">정우빌딩 (사옥)</a><a class="chip" href="#mirae">미래빌딩</a><a class="chip" href="#dyw">디와이빌딩 (세관 사거리)</a><a class="chip" href="#tower735">735타워 (한국관세무역빌딩)</a>
+  </nav>
+
+  <article class="lease" id="jungwoo">
+    <div class="lease-card">
+      <div class="lease-head">
+        <div class="lease-badges"><span class="badge solid">LEASING</span><span class="badge red">NEW</span></div>
+        <h2>정우빌딩 <span class="sub">(사옥)</span></h2>
+        <p class="addr">서울특별시 강남구 역삼동 725-47번지</p>
+      </div>
+      <div class="lease-top">
+        <div class="lease-photo"><img src="img/lease_jungwoo.jpg" alt="정우빌딩 건물 외관" width="786" height="701"></div>
+        <div class="lease-side">
+          <div class="metrics-strip">
+            <div class="metric-box"><div class="k">대지면적</div><div class="v">408.8㎡ (123.7평)</div></div>
+            <div class="metric-box"><div class="k">연면적</div><div class="v">1,158.6㎡ (350.5평)</div></div>
+            <div class="metric-box"><div class="k">규모</div><div class="v">지상 4층 / 지하 2층</div></div>
+          </div>
+          <div class="side-title">핵심 포인트</div>
+          <ol class="points">
+<li><span class="num">1</span><span>역삼역(2호선) 1번 출구 도보 7분 거리 입지</span></li><li><span class="num">2</span><span>정사각형 반듯한 외관의 사옥형 빌딩</span></li><li><span class="num">3</span><span>고급스러운 내부 인테리어 有 (승계 가능)</span></li><li><span class="num">4</span><span>바닥 온돌 + 시스템 냉난방 완비</span></li><li><span class="num">5</span><span>무료주차: 최대 17대까지 가능 (자주식)</span></li><li><span class="num">6</span><span>옥상 골프연습장 및 휴게시설 완비</span></li><li><span class="num">7</span><span>빠른 입주 가능</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="lease-body">
+        <div class="d-section">
+          <div class="sec-head"><h2>건물 개요</h2><p>2026년 12월 전속물건 안내문 기준</p></div>
+          <div class="card"><table class="spec-table">
+<tr><th>세부주소</th><td>서울특별시 강남구 역삼동 725-47번지</td></tr><tr><th>대지면적</th><td>408.8㎡ (123.7평)</td></tr><tr><th>연면적</th><td>1,158.6㎡ (350.5평)</td></tr><tr><th>건물규모</th><td>지상 4층 / 지하 2층</td></tr><tr><th>건축물용도</th><td>근린생활시설</td></tr><tr><th>건물구조</th><td>철근콘크리트구조</td></tr><tr><th>주차대수</th><td>공부상 총 9대 (자주식)</td></tr><tr><th>승강기 / 화장실</th><td>승용 1대 / 층별 남녀구분 1개</td></tr><tr><th>주출입구 방향</th><td>서향</td></tr><tr><th>사용승인일</th><td>2004. 5. 12.</td></tr>
+          </table></div>
+        </div>
+        <div class="d-section">
+          <div class="sec-head"><h2>임대 조건 · 층별 현황</h2><p>단위: 만원 / VAT 별도</p></div>
+      <div class="table-scroll">
+        <table class="rent-table">
+          <thead>
+        <tr><th>층별</th><th>건축면적<small>㎡</small></th><th>건축면적<small>평</small></th><th>전용면적<small>㎡</small></th><th>전용면적<small>평</small></th><th>보증금</th><th>임대료</th><th>관리비</th></tr>
+          </thead>
+          <tbody>
+        <tr><td>4F</td><td>189.42</td><td>57.3</td><td>198</td><td>60</td><td rowspan="6">40,000</td><td rowspan="6">3,300</td><td rowspan="6">자체관리</td></tr>
+        <tr><td>3F</td><td>198.24</td><td>59.97</td><td>198</td><td>60</td></tr>
+        <tr><td>2F</td><td>198.24</td><td>59.97</td><td>198</td><td>60</td></tr>
+        <tr><td>1F</td><td>27.08</td><td>8.19</td><td colspan="2">자주식 주차장</td></tr>
+        <tr><td>B1</td><td>268.55</td><td>81.24</td><td>241.7</td><td>73.11</td></tr>
+        <tr><td>B2</td><td>277.11</td><td>83.83</td><td>249.4</td><td>75.44</td></tr>
+        <tr class="total"><td>합계</td><td>1,158.64</td><td>350.49</td><td>1,085.10</td><td>328.55</td><td>40,000</td><td>3,300</td><td>자체관리</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint">보증금 40,000만원 · 임대료 3,300만원 · 관리비 자체관리 (건물 전체 기준 · 단위: 만원 / VAT 별도) · 표가 넓으면 좌우로 밀어서 보세요.</p>
+        </div>
+        <div class="d-section">
+          <div class="sec-head"><h2>위치</h2><p>서울특별시 강남구 역삼동 725-47번지</p></div>
+          <div class="map-frame lease-map"><img src="img/lease_jungwoo_map.jpg" alt="정우빌딩 위치 지도" width="726" height="648" loading="lazy"></div>
+          <p class="caption">지도: 2026년 12월 전속물건 안내문 수록 지도</p>
+          <div class="map-actions"><a class="btn-outline" href="tel:0260035064">임대 문의 02-6003-5064</a></div>
+        </div>
+        <div class="lease-note">보증금·임대료·관리비는 12월 안내문의 표기 그대로이며, 관리비는 자체관리로 표시되어 있습니다. 실사·조건 협의는 아래 연락처로 문의하세요.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="lease" id="mirae">
+    <div class="lease-card">
+      <div class="lease-head">
+        <div class="lease-badges"><span class="badge solid">LEASING</span><span class="badge red">NEW</span></div>
+        <h2>미래빌딩</h2>
+        <p class="addr">서울특별시 서초구 잠원동 36-14번지</p>
+      </div>
+      <div class="lease-top">
+        <div class="lease-photo"><img src="img/lease_mirae.jpg" alt="미래빌딩 건물 외관" width="628" height="458"></div>
+        <div class="lease-side">
+          <div class="metrics-strip">
+            <div class="metric-box"><div class="k">대지면적</div><div class="v">822.1㎡ (248.7평)</div></div>
+            <div class="metric-box"><div class="k">연면적</div><div class="v">3,382.1㎡ (1,023.1평)</div></div>
+            <div class="metric-box"><div class="k">규모</div><div class="v">지상 5층 / 지하 2층</div></div>
+          </div>
+          <div class="side-title">핵심 포인트</div>
+          <ol class="points">
+<li><span class="num">1</span><span>논현역(7호선, 신분당선) 8번 출구 도보 3분 거리</span></li><li><span class="num">2</span><span>강남대로변의 접근성 및 시인성 우수한 빌딩</span></li><li><span class="num">3</span><span>2005년 리모델링 공사 완료</span></li><li><span class="num">4</span><span>1층 층고 3.5m로 개방감 좋음</span></li><li><span class="num">5</span><span>기존 자동차 전시장으로 주차 및 전시 효과 최상급</span></li><li><span class="num">6</span><span>무료주차: 4대 (1층 전용 자주식 주차공간 有)</span></li><li><span class="num">7</span><span>즉시 입주 가능</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="lease-body">
+        <div class="d-section">
+          <div class="sec-head"><h2>건물 개요</h2><p>2026년 12월 전속물건 안내문 기준</p></div>
+          <div class="card"><table class="spec-table">
+<tr><th>세부주소</th><td>서울특별시 서초구 잠원동 36-14번지</td></tr><tr><th>대지면적</th><td>822.1㎡ (248.7평)</td></tr><tr><th>연면적</th><td>3,382.1㎡ (1,023.1평)</td></tr><tr><th>건물규모</th><td>지상 5층 / 지하 2층</td></tr><tr><th>건축물용도</th><td>업무시설, 근린생활시설</td></tr><tr><th>건물구조</th><td>철근콘크리트조</td></tr><tr><th>주차대수</th><td>총 16대 (자주식 16대)</td></tr><tr><th>승강기 / 화장실</th><td>승용 1대 / 층별 남녀구분 1개</td></tr><tr><th>주출입구 방향</th><td>남향</td></tr><tr><th>사용승인일</th><td>1977. 5. 10.</td></tr>
+          </table></div>
+        </div>
+        <div class="d-section">
+          <div class="sec-head"><h2>임대 조건 · 층별 현황</h2><p>단위: 만원 / VAT 별도</p></div>
+      <div class="table-scroll">
+        <table class="rent-table">
+          <thead>
+        <tr><th>층</th><th>임대면적<small>㎡</small></th><th>임대면적<small>평</small></th><th>전용면적<small>㎡</small></th><th>전용면적<small>평</small></th><th>보증금</th><th>월임대료</th><th>월관리비</th><th>월비용합계</th><th>입주시기</th></tr>
+          </thead>
+          <tbody>
+        <tr><td>1F</td><td>515.18</td><td>155.84</td><td>403.20</td><td>121.97</td><td>80,000</td><td>4,000</td><td>700</td><td>4,700</td><td>즉시</td></tr>
+        <tr class="total"><td>TOTAL</td><td>515.18</td><td>155.84</td><td>403.20</td><td>121.97</td><td>80,000</td><td>4,000</td><td>700</td><td>4,700</td><td>즉시</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint">단위: 만원 / VAT 별도 · 표가 넓으면 좌우로 밀어서 보세요.</p>
+        </div>
+        <div class="d-section">
+          <div class="sec-head"><h2>위치</h2><p>서울특별시 서초구 잠원동 36-14번지</p></div>
+          <div class="map-frame lease-map"><img src="img/lease_mirae_map.jpg" alt="미래빌딩 위치 지도" width="720" height="639" loading="lazy"></div>
+          <p class="caption">지도: 2026년 12월 전속물건 안내문 수록 지도</p>
+          <div class="map-actions"><a class="btn-outline" href="tel:0260035064">임대 문의 02-6003-5064</a></div>
+        </div>
+        <div class="lease-note">이 건물은 매매(호가 870억원)도 병행 중입니다. 매매 상세는 <a href="sale.html#p-mr" style="color:inherit;text-decoration:underline">매매 페이지의 미래빌딩</a>에서 볼 수 있습니다.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="lease" id="dyw">
+    <div class="lease-card">
+      <div class="lease-head">
+        <div class="lease-badges"><span class="badge solid">LEASING</span></div>
+        <h2>디와이빌딩 <span class="sub">(세관 사거리)</span></h2>
+        <p class="addr">서울시 강남구 논현동 90-7</p>
+      </div>
+      <div class="lease-top">
+        <div class="lease-photo"><img src="img/lease_dyw.jpg" alt="디와이빌딩 건물 외관" width="796" height="682"></div>
+        <div class="lease-side">
+          <div class="metrics-strip">
+            <div class="metric-box"><div class="k">대지면적</div><div class="v">1,344.7㎡ (406.77평)</div></div>
+            <div class="metric-box"><div class="k">연면적</div><div class="v">5,165.64㎡ (1,562.6평)</div></div>
+            <div class="metric-box"><div class="k">규모</div><div class="v">지상 6층 / 지하 2층</div></div>
+          </div>
+          <div class="side-title">핵심 포인트</div>
+          <ol class="points">
+<li><span class="num">1</span><span>학동역(7호선) 10번 출구 도보 2분 거리</span></li><li><span class="num">2</span><span>세관사거리 코너 대로변에 위치한 빌딩</span></li><li><span class="num">3</span><span>글라스 고급스런 외관의 탁 트인 뷰</span></li><li><span class="num">4</span><span>5층 넓은 테라스 서비스면적 제공</span></li><li><span class="num">5</span><span>무료주차: 3층~4층 3대 / 5층 2대</span></li><li><span class="num">6</span><span>2009년 리모델링 완료</span></li><li><span class="num">7</span><span>1층 층고 4m (노출형 천장보 기준)</span></li><li><span class="num">8</span><span>즉시 입주 가능</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="lease-body">
+        <div class="d-section">
+          <div class="sec-head"><h2>건물 개요</h2><p>2026년 12월 전속물건 안내문 기준</p></div>
+          <div class="card"><table class="spec-table">
+<tr><th>세부주소</th><td>서울시 강남구 논현동 90-7</td></tr><tr><th>대지면적</th><td>1,344.7㎡ (406.77평)</td></tr><tr><th>연면적</th><td>5,165.64㎡ (1,562.6평)</td></tr><tr><th>건물규모</th><td>지상 6층 / 지하 2층</td></tr><tr><th>건축물용도</th><td>의료시설, 업무시설, 근린생활시설</td></tr><tr><th>건물구조</th><td>철근콘크리트조</td></tr><tr><th>주차대수</th><td>총 18대</td></tr><tr><th>승강기 / 화장실</th><td>승용 1대 / 층별 남녀구분 1개</td></tr><tr><th>주출입구 방향</th><td>남향</td></tr><tr><th>사용승인일</th><td>1987. 1. 20.</td></tr>
+          </table></div>
+        </div>
+        <div class="d-section">
+          <div class="sec-head"><h2>임대 조건 · 층별 현황</h2><p>단위: 만원 / VAT 별도</p></div>
+      <div class="table-scroll">
+        <table class="rent-table">
+          <thead>
+        <tr><th>층</th><th>임대면적<small>㎡</small></th><th>임대면적<small>평</small></th><th>전용면적<small>㎡</small></th><th>전용면적<small>평</small></th><th>보증금</th><th>월임대료</th><th>월관리비</th><th>월비용합계</th></tr>
+          </thead>
+          <tbody>
+        <tr><td>6F</td><td colspan="8" class="done">계약완료</td></tr>
+        <tr><td>5F</td><td colspan="8" rowspan="2" class="done">담낭외과, 유방외과 2개층 계약완료</td></tr>
+        <tr><td>4F</td></tr>
+        <tr><td>3F</td><td>876.03</td><td>265</td><td>545.09</td><td>164.89</td><td>35,000</td><td>2,500</td><td>500</td><td>3,000</td></tr>
+        <tr><td>2F</td><td colspan="8" class="done">동물병원 계약완료</td></tr>
+        <tr><td>1F(1)</td><td>82.64</td><td>25</td><td>52.30</td><td>15.82</td><td>5,000</td><td>350</td><td>50</td><td>400</td></tr>
+        <tr><td>1F(2)</td><td colspan="8" class="done">가람국시(일반음식점) 계약완료</td></tr>
+        <tr><td>1F(3)</td><td>171.60</td><td>52</td><td>105.60</td><td>32.00</td><td>12,000</td><td>800</td><td>100</td><td>900</td></tr>
+        <tr><td>1F(4)</td><td colspan="8" class="done">양산도(일반음식점) 계약완료</td></tr>
+        <tr class="total"><td>TOTAL</td><td>1,130.28</td><td>342.00</td><td>702.99</td><td>212.71</td><td>52,000</td><td>3,650</td><td>650</td><td>4,300</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint">단위: 만원 / VAT 별도 · 임대 가능 층(3F · 1F(1) · 1F(3)) 기준 합계 · 표가 넓으면 좌우로 밀어서 보세요.</p>
+        </div>
+        <div class="d-section">
+          <div class="sec-head"><h2>위치</h2><p>서울시 강남구 논현동 90-7</p></div>
+          <div class="map-frame lease-map"><img src="img/lease_dyw_map.jpg" alt="디와이빌딩 위치 지도" width="732" height="618" loading="lazy"></div>
+          <p class="caption">지도: 2026년 12월 전속물건 안내문 수록 지도</p>
+          <div class="map-actions"><a class="btn-outline" href="tel:0260035064">임대 문의 02-6003-5064</a></div>
+        </div>
+        <div class="lease-note">표시된 임대 가능 층은 <b>3F · 1F(1) · 1F(3)</b>이며, 나머지 층은 계약 완료된 상태입니다 (2026년 12월 안내문 기준).</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="lease" id="tower735">
+    <div class="lease-card">
+      <div class="lease-head">
+        <div class="lease-badges"><span class="badge solid">LEASING</span><span class="badge red">임대가 인하</span></div>
+        <h2>735타워 <span class="sub">(한국관세무역빌딩)</span></h2>
+        <p class="addr">서울시 강남구 언주로 735 (논현동 62-13)</p>
+      </div>
+      <div class="lease-top">
+        <div class="lease-photo"><img src="img/lease_735.jpg" alt="735타워 건물 외관" width="483" height="539"></div>
+        <div class="lease-side">
+          <div class="metrics-strip">
+            <div class="metric-box"><div class="k">대지면적</div><div class="v">1,237.10㎡ (374.22평)</div></div>
+            <div class="metric-box"><div class="k">연면적</div><div class="v">10,554.94㎡ (3,192.86평)</div></div>
+            <div class="metric-box"><div class="k">규모</div><div class="v">지상 16층 / 지하 2층</div></div>
+          </div>
+          <div class="side-title">핵심 포인트</div>
+          <ol class="points">
+<li><span class="num">1</span><span>도산공원 사거리 코너 언주로 대로변에 위치</span></li><li><span class="num">2</span><span>학동역 도보 12분 / 압구정로데오역 15분 거리</span></li><li><span class="num">3</span><span>세련된 외관, 최고급 내·외장재 마감의 빌딩</span></li><li><span class="num">4</span><span>층고: 1층 3.95m (텍스 마감 기준) / 5m 이상 (슬라브 기준) · 2층 2.7m (텍스 마감 기준) / 3.5m 이상 (슬라브 기준)</span></li><li><span class="num">5</span><span>탁트인 조망권 / 옥상 휴게공간 조성</span></li><li><span class="num">6</span><span>무료주차: 층별 2대 (카리프트: 카니발까지 수용 가능)</span></li><li><span class="num">7</span><span>2025년 3월 25일 준공승인 완료</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="lease-body">
+        <div class="d-section">
+          <div class="sec-head"><h2>건물 개요</h2><p>2026년 12월 전속물건 안내문 기준</p></div>
+          <div class="card"><table class="spec-table">
+<tr><th>주소</th><td>서울시 강남구 언주로 735 (논현동 62-13)</td></tr><tr><th>대지면적</th><td>1,237.10㎡ (374.22평)</td></tr><tr><th>연면적</th><td>10,554.94㎡ (3,192.86평)</td></tr><tr><th>건물규모</th><td>지상 16층 / 지하 2층</td></tr><tr><th>건물구조</th><td>철근콘크리트조</td></tr><tr><th>주차대수</th><td>법정주차대수 총 64대 (자주식+기계식)</td></tr><tr><th>승강기 / 화장실</th><td>승용 3대, 비상용 1대 / 층별 남녀구분 1개</td></tr><tr><th>방향(주출입구 기준)</th><td>동향</td></tr><tr><th>사용승인일</th><td>2025년 3월 25일</td></tr><tr><th>용도(층별)</th><td>12F~16F 업무시설 · 8F~11F 1종근생(의원) · 3F~7F 주차장 · B2F~2F 2종근생</td></tr>
+          </table></div>
+        </div>
+        <div class="d-section">
+          <div class="sec-head"><h2>임대 조건 · 층별 현황</h2><p>단위: 만원 / VAT 별도</p></div>
+      <div class="table-scroll">
+        <table class="rent-table">
+          <thead>
+        <tr><th>층</th><th>임대면적<small>㎡</small></th><th>임대면적<small>평</small></th><th>전용면적<small>㎡</small></th><th>전용면적<small>평</small></th><th>보증금</th><th>월임대료</th><th>월관리비</th><th>월비용합계</th><th>용도</th></tr>
+          </thead>
+          <tbody>
+        <tr><td>2F</td><td>712.66</td><td>215.58</td><td>324.69</td><td>98.22</td><td>30,784</td><td>2,199</td><td>711</td><td>2,910</td><td>2종근생(자동차영업소)</td></tr>
+        <tr><td>1F</td><td>632.26</td><td>191.26</td><td>288.07</td><td>87.14</td><td>45,520</td><td>3,251</td><td>631</td><td>3,882</td><td>2종근생(자동차영업소)</td></tr>
+        <tr><td>B1F</td><td>1,167.97</td><td>353.31</td><td>534.55</td><td>161.70</td><td>25,721</td><td>1,838</td><td>1,166</td><td>3,004</td><td>2종근생(일반음식점)</td></tr>
+        <tr><td>B2F</td><td>689.65</td><td>208.62</td><td>314.21</td><td>95.05</td><td>14,019</td><td>1,002</td><td>688</td><td>1,690</td><td>2종근생(체력단련장)</td></tr>
+        <tr class="total"><td>TOTAL</td><td>3,202.55</td><td>968.77</td><td>1,461.52</td><td>442.11</td><td>116,044</td><td>8,290</td><td>3,196</td><td>11,486</td><td>-</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint">단위: 만원 / VAT 별도 · 표가 넓으면 좌우로 밀어서 보세요.</p>
+        </div>
+        <div class="d-section">
+          <div class="sec-head"><h2>위치</h2><p>서울시 강남구 언주로 735 (논현동 62-13)</p></div>
+          <div class="map-frame lease-map"><img src="img/lease_735_map.jpg" alt="735타워 위치 지도" width="745" height="632" loading="lazy"></div>
+          <p class="caption">지도: 2026년 12월 전속물건 안내문 수록 지도</p>
+          <div class="map-actions"><a class="btn-outline" href="tel:0260035064">임대 문의 02-6003-5064</a></div>
+        </div>
+        <div class="lease-note">2026년 12월 안내문에 <b>임대가 인하</b>로 표기된 물건입니다.</div>
+      </div>
+    </div>
+  </article>
+
+
+  </section>
+
+  <section class="view active" id="view-sale" aria-label="매매">
+    <div class="sale-toolbar"><button type="button" class="back-btn" id="backBtn" style="display:none" aria-label="매매 목록으로 돌아가기">← 매매 목록</button></div>
+
+  <section class="hero">
+    <div class="hero-eyebrow">ERA KOREA · 상업용 빌딩 매매</div>
+    <h1>매매 전속 물건</h1>
+    <p class="hero-sub">강남·서초 주요 권역 <strong>전속 매물 12건</strong> · 2026년 12월 안내문 기준 호가</p>
+    <div class="hero-note">
+      <span>카드를 누르면 <b>건물 외관 사진 · 위치 지도 · 상세 스펙 · 주변 실거래</b>를 한눈에 볼 수 있습니다.</span>
+    </div>
+  </section>
+
+  <div class="filters" id="filters" role="tablist" aria-label="지역 선택"></div>
+  <div class="list-count" id="listCount"></div>
+  <div class="cards" id="cards"></div>
+</div>
+
+
+    <div id="detailView"></div>
+  </section>
+
+  <section class="view" id="view-cases" aria-label="거래사례">
+  <section class="page-hero">
+    <div class="hero-eyebrow">ERA KOREA · TRANSACTION CASES</div>
+    <h1>거래사례</h1>
+    <p class="hero-sub">논현동·청담동·역삼동·서초·반포 인근 실제 매매 사례 <strong>68건</strong> · 금액 높은 순</p>
+    <div class="hero-note">
+      <span>각 매각제안서의 <b>인근 거래사례 조사표</b>와 기존 <b>주변 실거래 자료</b>에서 옮긴 실제 거래만 담았습니다. 날짜·면적·금액의 출처는 카드 하단에 표시했습니다.</span>
+    </div>
+  </section>
+
+  <div class="case-filters">
+    <div class="case-filter-row">
+      <span class="fl-label">지역</span>
+      <div class="chips" id="regionChips" role="tablist" aria-label="지역 선택"></div>
+    </div>
+    <div class="case-filter-row">
+      <span class="fl-label">금액</span>
+      <div class="chips" id="amountChips" role="tablist" aria-label="금액 범위 선택"></div>
+    </div>
+  </div>
+  <div class="cases-count" id="casesCount"></div>
+  <div class="cases-wrap" id="casesWrap"></div>
+
+  </section>
+
+  <section class="view" id="view-news" aria-label="ERA 소식">
+  <section class="page-hero">
+    <div class="hero-eyebrow">ERA KOREA · NEWS</div>
+    <h1>ERA 소식</h1>
+    <p class="hero-sub">ERA KOREA 공식 블로그에 올라온 회사 소식을 옮겨 드립니다.</p>
+    <div class="hero-note">
+      <span>소식 글은 <b>ERA KOREA 공식 블로그(erakorea_realty)</b>에 게시된 글을 짧게 요약해 옮기고 원문 링크를 함께 답니다.</span>
+    </div>
+  </section>
+
+  <section class="news-intro">
+    <div class="card">
+      <h2>ERA 코리아</h2>
+      <p>ERA 코리아는 서울 강남·서초 일대 상업용 빌딩의 임대·매매를 다루는 부동산 중개법인입니다. 전속 물건과 거래사례는 상단 메뉴의 <strong>임대 · 매매 · 거래사례</strong>에서 볼 수 있습니다.</p>
+      <p class="small" style="margin-top:8px">(주)이알에이코리아부동산중개법인<br>서울 강남구 테헤란로 87길 21 동성빌딩 11·12층<br>등록번호 9250-8612 · 대표자 강부구<br>대표번호 02-6003-5000 · 상담 02-6003-5064</p>
+    </div>
+    <div class="card">
+      <h2>상담 안내</h2>
+      <p class="small">임대·매매 문의와 실사 요청은 담당자에게 전화 또는 이메일로 연락해 주세요.</p>
+      <table class="spec-table" style="margin-top:8px">
+        <tr><th>정석용 Director</th><td>02.2222.6091 / 010.2969.7774<br>syj76@erakorea.com</td></tr>
+        <tr><th>송민희 Director</th><td>02.6003.5064 / 010.9035.4048<br>smh20235@erakorea.com</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="news-list" aria-label="ERA 소식 글 목록">
+    <!-- ============================================================
+         새 소식 글 추가 방법
+         1) 아래 <article class="news-article"> 블록 하나를 통째로 복사해 목록 맨 위에 붙여넣습니다.
+         2) cover 이미지(img/news_날짜_1.jpg), 분류(cat), 날짜·출처(meta), 제목(h2),
+            요약 3~5줄(summary), 사진(news-gallery), 원문 링크(actions)를 실제 내용으로 바꿉니다.
+         3) 원문 전체를 복사하지 말고 짧게 요약하고, 출처 링크(ERA KOREA 공식 블로그)를 꼭 답니다.
+         ============================================================ -->
+    <article class="news-article">
+      <div class="cover">
+        <img src="img/news_20261218_1.jpg" alt="2026 ERA 리더십 워크샵 참석자 단체 사진 (KT&amp;G 상상마당 춘천스테이)">
+        <span class="cat">ERA 소식</span>
+      </div>
+      <div class="body">
+        <div class="meta">
+          <span>2026. 12. 18. 13:02</span>
+          <span>·</span>
+          <span>ERA KOREA 공식 블로그 (erakorea_realty)</span>
+        </div>
+        <h2>[SL 워크샵] 리더십 3.0: (Day_2) 개인영업 중심에서 『성장하는 영업조직』으로 (KT&amp;G 상상마당 춘천스테이)</h2>
+        <ul class="summary">
+          <li>2026 ERA 리더십 워크샵 「A BIT MORE: A little more in everything we do」 1박 2일 일정(2026년 11월 27~28일)의 둘째 날 소식입니다.</li>
+          <li>'리더십 3.0: 개인 영업 중심 조직에서 「성장」하는 영업 조직으로'를 주제로 2026년 영업실적과 기존 조직을 돌아보고 새로운 조직을 소개했습니다.</li>
+          <li>『A BIT MORE』 아래 2027년 '우리는 어떤 팀장이 될 것인가', '우리 팀은 어떻게 일할 것인가'를 고민하며 팀별 그라운드 룰·챌린지와 보드선언문을 리뷰했습니다.</li>
+          <li>2일차는 힐링·리프레시 일정으로 한 해의 피로를 풀고, 2027 리더십워크샵 맺음말(강정임 대표이사)로 마무리했습니다.</li>
+        </ul>
+        <div class="news-gallery">
+          <img src="img/news_20261218_1.jpg" alt="2026 ERA 리더십 워크샵 단체 사진" loading="lazy">
+          <img src="img/news_20261218_2.jpg" alt="2026 ERA 리더십 워크샵 참석자 기념 사진" loading="lazy">
+          <img src="img/news_20261218_3.jpg" alt="2026 ERA 리더십 워크샵 참석자 단체 사진 (전망대)" loading="lazy">
+        </div>
+        <div class="actions">
+          <a class="btn-outline" href="https://m.blog.naver.com/PostView.naver?blogId=erakorea_realty&logNo=224521525699" target="_blank" rel="noopener">공식 블로그 원문 보기 →</a>
+          <span class="credit">사진: ERA KOREA 공식 블로그</span>
+        </div>
+      </div>
+    </article>
+  </section>
+  <p class="caption" style="max-width:1080px;margin:0 auto;padding:0 18px 10px">앞으로 ERA KOREA 공식 블로그의 회사 소식을 이곳에 이어서 올립니다.</p>
+
+  </section>
+</main>
+
+<footer class="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="contact-brand">
+        <span class="logo-bg"><img src="img/era_logo.png" alt="ERA Korea"></span>
+      </div>
+      <h2>ERA 코리아 상담 문의</h2>
+      <p class="person">ERA 코리아 부동산중개법인 · 정석용 Director · 송민희 Director</p>
+    </div>
+    <div class="contact-btns">
+      <a class="c-btn primary" href="tel:0260035064"><span>대표전화 연결</span><span>02-6003-5064</span></a>
+      <a class="c-btn secondary" href="tel:01029697774"><span>정석용 Director</span><span>010-2969-7774</span></a>
+      <a class="c-btn secondary" href="tel:01090354048"><span>송민희 Director</span><span>010-9035-4048</span></a>
+      <div class="c-btn secondary" role="text"><span>이메일</span><span style="font-size:11.5px">syj76@erakorea.com · smh20235@erakorea.com</span></div>
+    </div>
+  </div>
+  <div class="legal">
+    (주)이알에이코리아부동산중개법인 · 서울 강남구 테헤란로 87길 21 동성빌딩 11·12층 · 등록번호 9250-8612 · 대표자 강부구<br>
+    상기 내용은 매도인·임대인의 진술 및 공개자료 기준이며 실제와 차이가 있을 수 있습니다. 호가·임대 조건은 소유주 사정에 따라 변경될 수 있습니다.<br>지도: © OpenStreetMap contributors (매매 물건 위치도)
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   ERA 전속물건 미니앱 — 매매 물건 데이터
+   ============================================================ */
+
+  {
+    id: 'mr', name: '미래빌딩', dong: '잠원동', region: '서초',
+    photo: 'img/photo_mr.jpg',
+    jibun: '잠원동 36-14', road: '강남대로 565', price: 870,
+    tag: '강남대로 코너', hot: false, flag: '',
+    oneLiner: '논현역 도보 1분 더블역세권 · 강남대로 코너 · 가중평균 용적률 약 479% 신축 가능',
+    metrics: [['대지면적', '822.1㎡ (248.7평)'], ['연면적', '3,382.14㎡ (1,023.1평)'], ['규모', '지상 5층 / 지하 2층']],
+    specs: [
+      ['소재지', '서울 서초구 잠원동 36-14 (강남대로 565)'],
+      ['용도지역', '일반상업지역 295.9㎡ · 제3종일반주거지역 526.20㎡'],
+      ['대지면적', '822.1㎡ (248.69평)'],
+      ['연면적', '3,382.14㎡ (1,023.10평) · 건축면적 552㎡ (166.98평)'],
+      ['건폐율 / 용적률', '67.14% / 269.44%'],
+      ['건물규모', '지상 5층 / 지하 2층'],
+      ['주용도', '업무시설 · 근린생활시설'],
+      ['구조', '철근콘크리트조'],
+      ['주차 / 승강기', '옥내 자주식 16대 / 승용 1대'],
+      ['주출입구', '남향'],
+      ['사용승인', '1977. 5. 10. (2005년 리모델링 완료)'],
+      ['공시지가', '112,992,244원/평 (2026. 1. 기준)'],
+      ['호가 단가', '토지 35,000만원/평 · 연면적 8,504만원/평'],
+      ['현황', '2층 기업은행 임차(2026.08~2031.07) · 1층 공실 · 3층 성형외과 · 4층 사무실 명도 협의'],
+      ['임대 조건 (1F)', '보증금 8억원 · 월 임대료 4,000만원 · 관리비 700만원']
+    ],
+    points: [
+      '논현역(7호선·신분당선) 도보 1분 — 강남대로 코너로 가시성·접근성이 우수한 더블역세권',
+      '노선상업지역 — 가중평균 용적률 약 479%까지 신축 가능(지하층 제외)',
+      '병·의원 사옥 + 임대수익 — 2층 기업은행 임차, 2층을 제외한 일부 층 명도 협의 가능',
+      '2005년 리모델링 · 1층 층고 3.5m · 증축 시 5층 건축면적 143평까지 확장 가능',
+      '강남대로 대로변 — 지가 상승 시세차익 기대'
+    ],
+    comps: []
+  },
+  {
+    id: 'dy', name: '동양빌딩', dong: '논현동', region: '강남',
+    photo: 'img/photo_dy.jpg',
+    jibun: '논현동 200-6', road: '봉은사로 105', price: 760,
+    tag: '신논현역 1분', hot: false, flag: '',
+    oneLiner: '신논현역 1분 초역세권 · 지하 3층~지상 8층 · 만실 · 용적률 421% 확장 여지',
+    metrics: [['대지면적', '697.1㎡ (210.9평)'], ['연면적', '3,969.33㎡ (1,200.7평)'], ['규모', '지하 3층 / 지상 8층']],
+    specs: [
+      ['소재지', '서울 강남구 논현동 200-6 (봉은사로 105)'],
+      ['용도지역', '일반상업지역 · 제3종일반주거지역'],
+      ['대지면적', '697.1㎡ (210.87평)'],
+      ['연면적', '3,969.33㎡ (1,200.72평)'],
+      ['건폐율', '49.96%'],
+      ['건물규모', '지하 3층 / 지상 8층'],
+      ['주용도', '근린생활시설 · 업무시설'],
+      ['구조', '철근콘크리트조 / 슬라브'],
+      ['주차 / 승강기', '15대(기계식+자주식) / 승용 1대'],
+      ['준공일', '1991. 11. 27.'],
+      ['공시지가', '42,000,000원/㎡ (2026. 1. 기준)'],
+      ['호가 단가', '토지 36,041만원/평 · 연면적 6,329만원/평'],
+      ['임대 현황', '보증금 132,979만원 · 월 임대료 10,454만원 · 관리비 1,805만원 (12월 안내문)'],
+      ['수익률', '약 1.65% (760억 기준) · 관리비 포함 1.94%']
+    ],
+    points: [
+      '9호선·신분당선 신논현역 1분 거리 초역세권 — 봉은사로 코너 시인성 좋은 빌딩',
+      '현재 만실 — 강남 최고의 병·의원 상권, 월 임대료 1억원대의 임대수익',
+      '신축·증축 시 용적률 421%까지 확장 가능',
+      'SK하이닉스 르메르디앙 부지 매입(약 200m) · 신세계 논현동 55-16 개발 · 신분당선 용산 연장 등 미래 호재'
+    ],
+    comps: [
+      { name: '논현동 164-9', sub: '강남대로 508', amt: '365억', date: '2025.09.30 · 중개', land: '대지 128.3평', gfa: '연 733.4평', detail: '제1종근생 · 1994년 준공 · 대지 28,458만원/평 · 연 4,977만원/평' },
+      { name: '논현동 165-3', sub: '강남대로 498', amt: '640억', date: '2025.02.18 · 직거래', land: '대지 166.1평', gfa: '연 601.4평', detail: '제2종근생 · 1985년 준공 · 대지 38,537만원/평 · 연 10,642만원/평' },
+      { name: '논현동 165-5', sub: '강남대로 496', amt: '650억', date: '2024.07.01 · 중개', land: '대지 233.9평', gfa: '연 972.8평', detail: '업무시설 · 1985년 준공 · 대지 27,790만원/평 · 연 6,682만원/평' }
+    ],
+    compNote: '강남대로변 3건 평균 대지 31,595만원/평 · 연 7,434만원/평 — 본건(호가 760억 기준)은 대지 +14.1%, 연면적 -14.9% 수준',
+    compSource: '출처: 국토교통부 실거래가 공개시스템 · 서울부동산정보광장 (2026-12-22 조회)'
+  },
+  {
+    id: 'dv', name: '디자인벤처스', dong: '논현동', region: '강남',
+    photo: 'img/photo_dv.jpg',
+    jibun: '논현동 125', road: '학동로 130', price: 670,
+    tag: '사옥추천', hot: false, flag: '',
+    oneLiner: '가구거리 대로변 · 용적률 399.89% · 맞은편 신세계 20층 복합개발',
+    metrics: [['대지면적', '842.6㎡ (254.9평)'], ['연면적', '3,964.46㎡ (1,199.3평)'], ['규모', '지상 7층 / 지하 1층']],
+    specs: [
+      ['소재지', '서울 강남구 논현동 125 (학동로 130)'],
+      ['용도지역', '제3종일반주거지역'],
+      ['대지면적', '842.6㎡ (254.89평)'],
+      ['연면적', '3,964.46㎡ (1,199.25평)'],
+      ['건폐율 / 용적률', '58.33% / 399.89%'],
+      ['건물규모', '지상 7층 / 지하 1층'],
+      ['주용도', '판매시설 · 문화집회시설(전시장) · 근린생활시설'],
+      ['구조', '철근콘크리트조'],
+      ['주차 / 승강기', '24대(기계식 16 · 자주식 8) / 승용 1대'],
+      ['사용승인', '1980. 8. 9. (2020. 4. 증축·리모델링)'],
+      ['공시지가', '78,678,040원/평 (2026년 기준)'],
+      ['호가 단가', '토지 26,285만원/평 · 연면적 5,587만원/평'],
+      ['현황', '전시장 사옥으로 사용 중 · 명도 협의 가능']
+    ],
+    points: [
+      '제3종 주거지역 용적률 250% 대비 399.89% — 약 149% 이득본으로 자산가치 우수',
+      '맞은편 논현동 55-16 일대 신세계그룹 지하 7층~지상 20층 프리미엄 복합 오피스 개발 추진(2029년 준공 목표)',
+      '논현역(7호선·신분당선) 도보 5분 · 학동역 6분 — 가구거리 대로변',
+      '2020년 4월 증축·리모델링으로 외관 수려 — 병·의원 또는 사옥용 추천'
+    ],
+    comps: []
+  },
+  {
+    id: 'wb', name: 'W빌딩', dong: '논현동', region: '강남',
+    photo: 'img/photo_wb.jpg',
+    jibun: '논현동 122-5', road: '', price: 630,
+    tag: '2023년 신축', hot: false, flag: '',
+    oneLiner: '논현역 3분 · 2023년 준공 신축 · 7층 공실 · 수익률 약 2.4%',
+    metrics: [['대지면적', '913.4㎡ (276.3평)'], ['연면적', '4,173.9㎡ (1,262.6평)'], ['규모', '지하 3층 / 지상 7층']],
+    specs: [
+      ['소재지', '서울 강남구 논현동 122-5'],
+      ['용도지역', '제3종일반주거지역'],
+      ['대지면적', '913.4㎡ (276.30평)'],
+      ['연면적', '4,173.9㎡ (1,262.61평)'],
+      ['건폐율 / 용적률', '49.16% / 245.73%'],
+      ['건물규모', '지하 3층 / 지상 7층'],
+      ['구조', '철근콘크리트조'],
+      ['주차 / 승강기', '자주식 27대 / 승용 2대'],
+      ['사용승인', '2023. 2. 9.'],
+      ['공시지가', '78,000,000원/평 (2026. 1. 기준)'],
+      ['호가 단가', '대지 22,801만원/평 · 연면적 4,989만원/평'],
+      ['현황', '7층 공실 · 2027년 5·6층 만기로 일부 사옥 사용 가능'],
+      ['수익률', '약 2.4%']
+    ],
+    points: [
+      '2023년 2월 사용승인 신축 — 커튼월 외관, 전층 탁 트인 조망',
+      '7호선 논현역 3분 — 강남대로·가구거리 바로 이면, 버스 노선 다수',
+      '7층 공실 · 2027년 5·6층 만기로 일부 사옥 사용 가능',
+      '병·의원 밀집 메디컬 수요 + 인근 신세계그룹 20층 복합 빌딩 신축'
+    ],
+    comps: []
+  },
+  {
+    id: 'yb', name: '연빌딩', dong: '논현동', region: '강남',
+    photo: 'img/photo_yb.jpg',
+    jibun: '논현동 125-2', road: '학동로 138', price: 520,
+    tag: '전층 공실', hot: false, flag: '',
+    oneLiner: '신축부지 · 전층 공실 즉시 입주 · 맞은편 신세계 20층 복합개발',
+    metrics: [['대지면적', '660.1㎡ (199.7평)'], ['연면적', '1,483.44㎡ (448.7평)'], ['규모', '지하 1층 / 지상 4층']],
+    specs: [
+      ['소재지', '서울 강남구 논현동 125-2 (학동로 138)'],
+      ['용도지역', '제3종일반주거지역'],
+      ['대지면적', '660.1㎡ (199.68평) · 건축면적 317.52㎡ (96.05평)'],
+      ['연면적', '1,483.44㎡ (448.74평)'],
+      ['건폐율 / 용적률', '48.10% / 192.41%'],
+      ['건물규모', '지하 1층 / 지상 4층'],
+      ['주용도', '근린생활시설'],
+      ['구조', '철근콘크리트조'],
+      ['주차 / 승강기', '자주식 16대(전면) / 승용 1대'],
+      ['주출입구', '남향 · 1층 층고 3.5m'],
+      ['사용승인', '1983. 10. 28.'],
+      ['공시지가', '73,157,354원/평 (2026년 기준)'],
+      ['호가 단가', '토지 26,040만원/평'],
+      ['현황', '전층 공실 · 즉시 입주 가능 (2026. 12. 28. 확인)'],
+      ['통임대 조건', '보증금 10억원 / 월 7,000만원 (부가세 별도)']
+    ],
+    points: [
+      '맞은편 논현동 55-16 신세계그룹 프리미엄 복합 오피스(지하 7층~지상 20층 · 2029년 준공 목표) 개발 — 최대 호재',
+      '신축 개발 부지 — 제3종 일반주거지역, 서울시 한시 완화로 용적률 300% 신축 가능(2028. 5. 18.까지 허가 신청분)',
+      '전층 공실 — 명도 없이 즉시 입주·신축 착수 가능, 통임대 시 월 7,000만원',
+      '논현역(7호선·신분당선) 도보 5분 · 학동역 6분 — 학동로 가구거리 대로변',
+      '1층 층고 3.5m · 남향 · 전면 주차 16대'
+    ],
+    comps: [
+      { name: '반포동 706-8', sub: '', amt: '665.3억', date: '2025. 6.', land: '대지 257.88평', gfa: '연 618.12평', detail: '노선상업지역 · 1978년 9월 준공 · B1/5F' },
+      { name: '논현동 53-5', sub: '', amt: '200억', date: '2025. 6.', land: '대지 90.30평', gfa: '연 179.38평', detail: '제3종일반주거지역 · 1981년 11월 준공 · B1/4F' },
+      { name: '논현동 55-16', sub: '', amt: '822억', date: '2025. 4.', land: '대지 318.56평', gfa: '연 469.32평', detail: '제3종일반주거지역 · 토지 거래 · 1975년 10월 준공' },
+      { name: '논현동 125-5', sub: '', amt: '128억', date: '2024. 9.', land: '대지 61.17평', gfa: '연 151.82평', detail: '제3종일반주거지역 · 모티브매장 · 1984년 10월 준공 · B1/4F' },
+      { name: '논현동 208-6', sub: '', amt: '357.9억', date: '2025. 4.', land: '대지 169.94평', gfa: '', detail: '준주거지역 · 토지 거래' },
+      { name: '논현동 238-10', sub: '', amt: '250억', date: '2026. 3.', land: '대지 138.88평', gfa: '연 383.14평', detail: '제3종일반주거지역 · 시너지정형외과 · 1988년 4월 준공 · B1/5F' }
+    ],
+    compNote: '주변 토지 평당 평균 매매가 약 22,181만원 — 공시지가 대비 약 263% 수준에서 거래 (2024~26)',
+    compSource: '출처: 연빌딩 매각제안서 (2026-12-29) 인근 매매 현황'
+  },
+  {
+    id: 'ss', name: '신사동 535-12 (에잇세컨즈)', dong: '신사동', region: '강남',
+    photo: 'img/photo_ss.jpg',
+    jibun: '신사동 535-12', road: '강남대로156길 49', price: 400,
+    tag: '가로수길', hot: false, flag: '',
+    oneLiner: '가로수길 메인 · 신사역 6분 더블역세권 · 에잇세컨즈 사옥 운영 중',
+    metrics: [['대지면적', '642.8㎡ (194.5평)'], ['연면적', '1,808.71㎡ (547.1평)'], ['규모', '지하 1층 / 지상 5층']],
+    specs: [
+      ['소재지', '서울 강남구 신사동 535-12 (강남대로156길 49)'],
+      ['용도지역', '제2종일반주거지역'],
+      ['대지면적', '642.8㎡ (194.45평)'],
+      ['연면적', '1,808.71㎡ (547.13평)'],
+      ['건폐율 / 용적률', '59.6% / 217.56%'],
+      ['건물규모', '지하 1층 / 지상 5층'],
+      ['주용도', '근린생활시설 · 숙박시설'],
+      ['구조', '일반철골구조 · 철근콘크리트조'],
+      ['주차 / 승강기', '자주식 7대 / 승용 1대'],
+      ['사용승인', '1981. 10.'],
+      ['공시지가', '147,174,216원/평 (2025년 기준)'],
+      ['호가 단가', '토지 20,570만원/평 · 연면적 7,310만원/평'],
+      ['현황', '에잇세컨즈 사옥으로 운영 · 2027년 초 만기, 명도 협의 가능']
+    ],
+    points: [
+      '가로수길 메인 위치 — 신사역 8번 출구 도보 6분, 신분당선·3호선 더블역세권',
+      '내외국인 유동인구가 많은 편집샵·F&B·팝업·K-뷰티·코스메틱 상권',
+      '에잇세컨즈 사옥으로 운영 중 — 2027년 초 만기, 매매 시 명도 예정',
+      '병·의원 사옥 또는 판매시설 추천 — 주변 거래 시세보다 저렴한 매물'
+    ],
+    comps: []
+  },
+  {
+    id: 'lx', name: '라닉스빌딩', dong: '논현동', region: '강남',
+    photo: 'img/photo_lx.jpg',
+    jibun: '논현동 83-25·83-26', road: '언주로135길 25', price: 290,
+    tag: '400억 → 290억', hot: true, flag: '400억원 → 290억원 인하',
+    oneLiner: '학동역 3분 · 전층 공실 사옥용 · 2022년 전체 리모델링 · 한 층 90평↑',
+    metrics: [['대지면적', '783.6㎡ (237.0평)'], ['연면적', '1,557.4㎡ (471.1평)'], ['규모', '지하 1층 / 지상 4층']],
+    specs: [
+      ['소재지', '서울 강남구 논현동 83-25·83-26 (언주로135길 25)'],
+      ['용도지역', '제1종일반주거지역'],
+      ['대지면적', '783.6㎡ (237.04평)'],
+      ['연면적', '1,557.4㎡ (471.11평)'],
+      ['건폐율 / 용적률', '59.73% / 146.5%'],
+      ['건물규모', '지하 1층 / 지상 4층'],
+      ['주용도', '근린생활시설'],
+      ['구조', '철근콘크리트조'],
+      ['주차 / 승강기', '13대(옥내 자주식) / 승용 1대'],
+      ['주출입구', '남향'],
+      ['사용승인', '2003. 4. 3.'],
+      ['공시지가', '11,540,000원/㎡ (2025. 1. 기준)'],
+      ['호가 단가', '토지 12,234만원/평 · 연면적 6,155만원/평'],
+      ['현황', '전층 공실 · 사옥용 / 현재 라닉스 사옥으로 사용 중 (명도 또는 5년 리스백 가능)']
+    ],
+    points: [
+      '7호선 학동역 도보 3분 입지 — 세관사거리 권역',
+      '2022년 전체 리모델링 완료 — 한 층 90평 이상의 우수한 층별 면적',
+      '전층 공실 — 사옥용으로 최적, 자주식 주차 13대 이상 가능',
+      '엔터·뷰티·스튜디오 등 사옥 선호도 높은 입지',
+      '400억원에서 290억원으로 인하된 급매 물건'
+    ],
+    comps: []
+  },
+  {
+    id: 'ys', name: '예송빌딩', dong: '청담동', region: '강남',
+    photo: 'img/photo_ys.jpg',
+    jibun: '청담동 6-12', road: '삼성로 773', price: 230,
+    tag: '급매', hot: true, flag: '급매 · 가격 협의 가능',
+    oneLiner: '삼성로 대로변 코너 · 의원 운영 중 · 명도·리스백 협의 가능',
+    metrics: [['대지면적', '221.7㎡ (67.1평)'], ['연면적', '703.35㎡ (212.8평)'], ['규모', '지하 1층 / 지상 5층']],
+    specs: [
+      ['소재지', '서울 강남구 청담동 6-12 (삼성로 773)'],
+      ['용도지역', '제3종일반주거지역'],
+      ['대지면적', '221.70㎡ (67.06평)'],
+      ['연면적', '703.35㎡ (212.76평)'],
+      ['건폐율 / 용적률', '56.55% / 234.94%'],
+      ['건물규모', '지하 1층 / 지상 5층'],
+      ['주용도', '근린생활시설'],
+      ['구조', '철근콘크리트조'],
+      ['주차 / 승강기', '자주식 4대 / 승용 1대'],
+      ['사용승인', '2002. 10. 28. (2022년 초 대수선 완료)'],
+      ['공시지가', '129,058,432원/평 (2026년 기준)'],
+      ['호가 단가', '토지 34,297만원/평 · 연면적 10,810만원/평'],
+      ['현황', '의원 운영 중 · 매도인 책임 명도 가능(기간 협의) · 리스백 협의 가능'],
+      ['리스백 예상', '보증금 6억원 / 월 4,200만원 / 수익률 약 2.3%']
+    ],
+    points: [
+      '청담역 도보 7분(약 510m) — 삼성로 대로변, 청담사거리 30m×6m 코너로 시인성 우수',
+      '청담동 명품라인 연장선 — 외국계 상장사 밀집 지역, 인근 주거·상업시설 혼재',
+      '전시·병의원 최적 — 매입 시 대출이 많이 나오는 물건(자료 강조) · 2022년 초 대수선, 제11회 강남구 아름다운 건축물상 수상',
+      '명도는 매도인 책임으로 가능(기간 협의) · 리스백 협의 가능 — 급매',
+      '영동대로 지하화·위례–신사선 개통 시 지가 상승 기대'
+    ],
+    comps: []
+  },
+  {
+    id: 'pn', name: '포나인빌딩', dong: '신사동', region: '강남',
+    photo: 'img/photo_pn.jpg',
+    jibun: '신사동 652-9·666-24', road: '', price: 220,
+    tag: '급매', hot: true, flag: '급매 · 매가 인하',
+    oneLiner: '압구정로데오역 5분 · 도산대로 이면 코너 · 1층만 명도 협의',
+    metrics: [['대지면적', '333.3㎡ (100.8평)'], ['연면적', '839.71㎡ (254.0평)'], ['규모', '지상 5층 / 지하 1층']],
+    specs: [
+      ['소재지', '서울 강남구 신사동 652-9·666-24'],
+      ['용도지역', '제3종일반주거지역'],
+      ['대지면적', '333.3㎡ (100.82평) — 652-9 263.9㎡ + 666-24 69.4㎡'],
+      ['연면적', '839.71㎡ (254.01평) · 건축면적 131.73㎡ (39.85평)'],
+      ['건폐율 / 용적률', '49.92% / 249.58%'],
+      ['건물규모', '지상 5층 / 지하 1층'],
+      ['주용도', '근린생활시설'],
+      ['구조', '철근콘크리트조'],
+      ['주차 / 승강기', '6대 / 승용 1대'],
+      ['사용승인', '2013. 12. 26.'],
+      ['공시지가', '81,686,318원/평 (2026. 1. 기준)'],
+      ['호가 단가', '토지 19,873만원/평 · 연면적 7,873만원/평'],
+      ['임대 현황', '보증금 34,000만원 · 임대료+관리비 2,436만원'],
+      ['수익률', '약 1.46%']
+    ],
+    points: [
+      '수인분당선 압구정로데오역 4번 출구 도보 5분 — 도산대로 학동사거리 바로 이면',
+      '6m×5m 삼거리 코너, 외관이 수려하고 시인성 좋은 빌딩',
+      '1층만 명도 협의 가능 · 지하 1층·2~5층은 임차 중',
+      'MZ세대 고급 상권·임차 수요 풍부 — 위례–신사 개통 시 지가 상승 기대'
+    ],
+    comps: []
+  },
+  {
+    id: 'gm', name: '구목빌딩', dong: '역삼동', region: '강남',
+    photo: 'img/photo_gm.jpg',
+    jibun: '역삼동 700-32', road: '언주로94길 15', price: 220,
+    tag: '원가 이하 급매', hot: true, flag: '원가 이하 급매',
+    oneLiner: '선릉역 7분 · 테헤란로 이면 · 25년 1월 대수선 · 4층 외 전층 임대',
+    metrics: [['대지면적', '431.8㎡ (130.6평)'], ['연면적', '1,359.09㎡ (411.1평)'], ['규모', '지하 1층 / 지상 6층']],
+    specs: [
+      ['소재지', '서울 강남구 역삼동 700-32 (언주로94길 15)'],
+      ['용도지역', '제3종일반주거지역'],
+      ['대지면적', '431.8㎡ (130.62평)'],
+      ['연면적', '1,359.09㎡ (411.12평)'],
+      ['건폐율 / 용적률', '45.52% / 257.04%'],
+      ['건물규모', '지하 1층 / 지상 6층'],
+      ['주용도', '업무시설 · 근린생활시설'],
+      ['구조', '철근콘크리트라멘조'],
+      ['주차 / 승강기', '11대(기계식 10 · 자주식 1) / 승용 1대'],
+      ['사용승인', '1988. 12.'],
+      ['공시지가', '68,132,538원/평 (2026년 기준)'],
+      ['호가 단가', '토지 16,843만원/평 · 연면적 5,351만원/평'],
+      ['임대 현황', '보증금 55,000만원 · 월 임대료 3,930만원'],
+      ['수익률', '만실 시 약 2%']
+    ],
+    points: [
+      '2호선·수인분당선 선릉역 도보 7분 — 테헤란로 이면 르네상스 사거리 10m 도로 접면',
+      '상록회관·센터필드 등 랜드마크 빌딩 밀집 — 테헤란 업무지구 오피스 임차 수요 풍부',
+      '2025년 1월 대수선 완료 — 내·외관 깔끔',
+      '4층 공실 제외 전층 임대 완료',
+      '2025년 195억원에 매입 후 대수선비 25억원 투입 — 원가 이하 급매 처분'
+    ],
+    comps: []
+  },
+  {
+    id: 'gd', name: '근도빌딩', dong: '역삼동', region: '강남',
+    photo: 'img/photo_gd.jpg',
+    jibun: '역삼동 726-1', road: '', price: 210,
+    tag: '전층 만실', hot: false, flag: '급매',
+    oneLiner: '역삼역 1번 출구 도보 2분 · 전층 만실 · 수익률 약 2.7%',
+    metrics: [['대지면적', '547.91㎡ (165.7평)'], ['연면적', '1,652.53㎡ (499.9평)'], ['규모', '지하 1층 / 지상 5층']],
+    specs: [
+      ['소재지', '서울 강남구 역삼동 726-1'],
+      ['용도지역', '제3종일반주거지역'],
+      ['대지면적', '547.91㎡ (165.74평)'],
+      ['연면적', '1,652.53㎡ (499.89평)'],
+      ['건폐율 / 용적률', '58.35% / 233.55%'],
+      ['건물규모', '지하 1층 / 지상 5층'],
+      ['주용도', '업무시설'],
+      ['구조', '철근콘크리트조'],
+      ['주차 / 승강기', '12대(기계식 8 · 자주식 4) / 승용 1대'],
+      ['주출입구', '남동향'],
+      ['사용승인', '2001. 12. 28.'],
+      ['공시지가', '40,529,108원/평 (2025년 기준)'],
+      ['호가 단가', '토지 12,670만원/평 · 연면적 4,200만원/평'],
+      ['임대 현황', '보증금 46,500만원 · 임대료+관리비 4,650만원'],
+      ['수익률', '약 2.7% · 전층 만실']
+    ],
+    points: [
+      '역삼역(2호선) 1번 출구 467m 도보 2분 — 테헤란로 이면의 쾌적한 업무환경',
+      '역삼역 인근 업무용 빌딩 집중지역 — 임차수요 풍부',
+      '벤처기업육성촉진지구 — 해당 업종 인센티브 적용',
+      '전층 만실, 수익률 약 2.7% — 매수의향 시 전층 임대현황 제공'
+    ],
+    comps: []
+  },
+  {
+    id: 'mb', name: '미바빌딩', dong: '역삼동', region: '강남',
+    photo: 'img/photo_mb.jpg',
+    jibun: '역삼동 728-18', road: '역삼로25길 16-7', price: 160,
+    tag: '수익률 3.58%', hot: false, flag: '',
+    oneLiner: '2023년 신축 수익형 · 수익률 3.58% · 역삼역 도보 7분',
+    metrics: [['대지면적', '326.7㎡ (98.8평)'], ['연면적', '1,101.59㎡ (333.2평)'], ['규모', '지상 5층 / 지하 2층']],
+    specs: [
+      ['소재지', '서울 강남구 역삼동 728-18 (역삼로25길 16-7)'],
+      ['용도지역', '제2종일반주거지역'],
+      ['대지면적', '326.7㎡ (98.83평)'],
+      ['연면적', '1,101.59㎡ (333.23평)'],
+      ['건폐율 / 용적률', '58.85% / 195.75%'],
+      ['건물규모', '지상 5층 / 지하 2층'],
+      ['주용도', '제2종근린생활시설(사무소)'],
+      ['구조', '철골콘크리트조'],
+      ['주차 / 승강기', '자주식 8대 / 승용 1대'],
+      ['사용승인', '2023. 10. 27.'],
+      ['공시지가', '33,021,636원/평 (2026. 1. 기준)'],
+      ['호가 단가', '토지 16,189만원/평 · 연면적 4,801만원/평'],
+      ['임대 현황', '보증금 50,000만원 · 월 임대료 4,620만원'],
+      ['수익률', '3.58% · 임차인 2029년 2월 만기 예정']
+    ],
+    points: [
+      '2023년 10월 사용승인 신축 — 외관 아트하고 세련된 빌딩',
+      '수익률 3.58% — 수익형 빌딩으로 최상, 임차인 2029년 2월 만기 예정',
+      '역삼역 도보 7분, 논현로 이면 — 테헤란로 업무지구 배후 임차 수요 풍부',
+      '4m×4m 코너 입지 시인성 · 층별 면적 효율적 · 자주식 주차'
+    ],
+    comps: []
+  }
+];
+
+
+const byId = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const priceText = (p) => p + '억';
+const mapThumb = (p) => 'img/map_' + p.id + '_thumb.jpg';
+const mapFull = (p) => 'img/map_' + p.id + '.jpg';
+const kakaoUrl = (p) => 'https://map.kakao.com/link/search/' + encodeURIComponent('서울 ' + (p.region === '서초' ? '서초구 ' : '강남구 ') + p.jibun + ' ' + p.name);
+
+/* ---------- list view ---------- */
+let currentRegion = '전체';
+const regions = ['전체', '강남', '서초'];
+
+function renderFilters() {
+  const el = byId('filters');
+  el.innerHTML = '';
+  regions.forEach((r) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (r === currentRegion ? ' active' : '');
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', r === currentRegion ? 'true' : 'false');
+    b.textContent = r === '전체' ? '전체 12곳' : (r === '강남' ? '강남구' : '서초구');
+    b.addEventListener('click', () => { currentRegion = r; renderFilters(); renderList(); });
+    el.appendChild(b);
+  });
+}
+
+function renderList() {
+  const sorted = PROPERTIES.slice().sort((a, b) => b.price - a.price);
+  const shown = sorted.filter((p) => currentRegion === '전체' || p.region === currentRegion);
+  byId('listCount').textContent = '전속 물건 ' + shown.length + '곳 · 호가 높은 순';
+  const wrap = byId('cards');
+  wrap.innerHTML = '';
+  shown.forEach((p) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'p-card';
+    btn.setAttribute('aria-label', p.name + ' ' + priceText(p.price) + ' 상세 보기');
+    const addr = (p.road ? p.road + ' · ' : '') + p.jibun;
+    const thumbSrc = p.photo ? p.photo : mapThumb(p);
+    const thumbAlt = p.photo ? p.name + ' 건물 외관' : p.name + ' 위치 지도';
+    btn.innerHTML =
+      '<div class="thumb">' +
+        '<img src="' + thumbSrc + '" alt="' + esc(thumbAlt) + '" loading="lazy">' +
+        '<span class="tag' + (p.hot ? ' hot' : '') + '">' + esc(p.tag) + '</span>' +
+      '</div>' +
+      '<div class="body">' +
+        '<div class="name-row"><h2>' + esc(p.name) + '</h2><div class="price">' + priceText(p.price) + '</div></div>' +
+        '<div class="addr">' + esc(addr) + '</div>' +
+        '<div class="one-liner">' + esc(p.oneLiner) + '</div>' +
+        '<div class="meta"><span>' + esc(p.metrics[0][1]) + '</span><span>' + esc(p.metrics[2][1]) + '</span></div>' +
+      '</div>';
+    btn.addEventListener('click', () => openDetail(p.id));
+    wrap.appendChild(btn);
+  });
+}
+
+/* ---------- detail view ---------- */
+let lastScroll = 0;
+
+function openDetail(id) {
+  const p = PROPERTIES.find((x) => x.id === id);
+  if (!p) return;
+  lastScroll = window.scrollY || 0;
+  renderDetail(p);
+  document.body.classList.add('show-detail');
+  const _bb = byId('backBtn'); if (_bb) _bb.style.display = 'inline-flex';
+  window.scrollTo(0, 0);
+  
+}
+
+function closeDetail() {
+  document.body.classList.remove('show-detail');
+  const _bb2 = byId('backBtn'); if (_bb2) _bb2.style.display = 'none';
+  
+  window.scrollTo(0, lastScroll);
+}
+
+function renderDetail(p) {
+  const addr = (p.road ? p.road + ' · ' : '') + p.jibun;
+  let html = '';
+
+  html += '<div class="d-hero">';
+  if (p.photo) html += '  <div class="cover photo"><img src="' + p.photo + '" alt="' + esc(p.name) + ' 건물 외관"></div>';
+  html += '  <div class="d-head">';
+  html += '    <span class="d-tag">' + esc(p.tag) + '</span>';
+  html += '    <h1>' + esc(p.name) + '</h1>';
+  html += '    <p class="addr">서울 ' + (p.region === '서초' ? '서초구 ' : '강남구 ') + esc(addr) + '</p>';
+  html += '    <div class="price-block">';
+  if (p.flag) html += '      <div class="price-flag">' + esc(p.flag) + '</div>';
+  html += '      <div class="price-main">' + priceText(p.price) + '<span>건물분 부가세 별도</span></div>';
+  html += '    </div>';
+  html += '    <div class="metrics-strip">';
+  p.metrics.forEach((m) => {
+    html += '      <div class="metric-box"><div class="k">' + esc(m[0]) + '</div><div class="v">' + esc(m[1]) + '</div></div>';
+  });
+  html += '    </div>';
+  html += '  </div>';
+  html += '</div>';
+
+  // location
+  html += '<div class="d-section">';
+  html += '  <div class="sec-head"><h2>위치</h2><p>' + esc(p.jibun) + (p.road ? ' · ' + esc(p.road) : '') + '</p></div>';
+  html += '  <div class="map-frame"><img src="' + mapFull(p) + '" alt="' + esc(p.name) + ' 위치 지도" loading="lazy"></div>';
+  html += '  <p class="caption">지도: © OpenStreetMap contributors · 핀 위치는 지번 기준</p>';
+  html += '  <div class="map-actions"><a class="btn-outline" href="' + kakaoUrl(p) + '">카카오맵에서 위치 보기</a></div>';
+  html += '</div>';
+
+  // highlights
+  html += '<div class="d-section">';
+  html += '  <div class="sec-head"><h2>핵심 포인트</h2></div>';
+  html += '  <ol class="points">';
+  p.points.forEach((t, i) => {
+    html += '    <li><span class="num">' + (i + 1) + '</span><span>' + esc(t) + '</span></li>';
+  });
+  html += '  </ol>';
+  html += '</div>';
+
+  // specs
+  html += '<div class="d-section">';
+  html += '  <div class="sec-head"><h2>건물 개요</h2><p>공개 자료 · 2026년 12월 전속 안내문 기준</p></div>';
+  html += '  <div class="card"><table class="spec-table">';
+  p.specs.forEach((row) => {
+    html += '    <tr><th>' + esc(row[0]) + '</th><td>' + esc(row[1]) + '</td></tr>';
+  });
+  html += '  </table></div>';
+  html += '</div>';
+
+  // comps
+  if (p.comps && p.comps.length) {
+    html += '<div class="d-section">';
+    html += '  <div class="sec-head"><h2>주변 실거래</h2><p>최근 인근 거래 사례 ' + p.comps.length + '건</p></div>';
+    html += '  <div class="comps">';
+    p.comps.forEach((c) => {
+      html += '    <div class="comp">';
+      html += '      <div class="comp-top"><span class="cname">' + esc(c.name) + (c.sub ? ' <span style="font-weight:600;color:var(--ink-2);font-size:12.5px">· ' + esc(c.sub) + '</span>' : '') + '</span><span class="camt">' + esc(c.amt) + '</span></div>';
+      html += '      <div class="cmeta">' + esc(c.date) + ' · ' + esc(c.land) + (c.gfa ? ' · ' + esc(c.gfa) : '') + '<br>' + esc(c.detail) + '</div>';
+      html += '    </div>';
+    });
+    html += '  </div>';
+    if (p.compNote) html += '  <div class="comp-note">' + esc(p.compNote) + '</div>';
+    if (p.compSource) html += '  <p class="caption">' + esc(p.compSource) + '</p>';
+    html += '</div>';
+  }
+
+  // contact
+  html += '<footer class="contact">';
+  html += '  <div class="contact-inner">';
+  html += '    <div>';
+  html += '      <div class="contact-brand"><span class="logo-bg"><img src="img/era_logo.png" alt="ERA Korea"></span></div>';
+  html += '      <h2>' + esc(p.name) + ' 매매 · 실사 문의</h2>';
+  html += '      <p class="person">ERA 코리아 부동산중개법인 · 송민희 이사</p>';
+  html += '    </div>';
+  html += '    <div class="contact-btns">';
+  html += '      <a class="c-btn primary" href="tel:0260035064"><span>대표전화 연결</span><span>02-6003-5064</span></a>';
+  html += '      <a class="c-btn secondary" href="tel:01090354048"><span>담당자 직통</span><span>010-9035-4048</span></a>';
+  html += '      <div class="c-btn secondary" role="text"><span>이메일 문의</span><span>smh20235@erakorea.com</span></div>';
+  html += '    </div>';
+  html += '  </div>';
+  html += '  <div class="legal">';
+  html += '    (주)이알에이코리아부동산중개법인 · 서울 강남구 테헤란로 87길 21 동성빌딩 11·12층 · 등록번호 9250-8612 · 대표자 강부구<br>';
+  html += '    상기 내용은 매도인의 진술 및 공개자료 기준이며 실제와 차이가 있을 수 있습니다. 호가·임대 조건은 매도인 사정에 따라 변경될 수 있습니다.<br>';
+  html += '    지도: © OpenStreetMap contributors';
+  html += '  </div>';
+  html += '</footer>';
+
+  html += '<div class="mobile-bar" aria-label="빠른 문의">';
+  html += '  <a class="list-btn" href="#" id="barBack">← 목록</a>';
+  html += '  <a class="map" href="' + kakaoUrl(p) + '">카카오맵</a>';
+  html += '  <a class="call" href="tel:0260035064">전화 문의</a>';
+  html += '</div>';
+
+  const dv = byId('detailView');
+  dv.innerHTML = html;
+  const bb = byId('barBack');
+  if (bb) bb.addEventListener('click', (e) => { e.preventDefault(); closeDetail(); });
+}
+
+/* ---------- wiring ---------- */
+const _bk = byId('backBtn'); if (_bk) _bk.addEventListener('click', closeDetail);
+
+renderFilters();
+renderList();
+
+
+/* ============================================================
+   거래사례 데이터 · 필터
+   ============================================================ */
+(function() {
+const CASES = [{"dong": "역삼동", "jibun": "648-23", "road": "테헤란로 123", "amount": 1850.0, "date": "2026.03.18", "zone": "일반상업", "built": "1985", "scale": "–", "land_m2": 1452.2, "land_py": 439.3, "gfa_m2": 14256.64, "gfa_py": 4313.4, "land_pp": 42112, "gfa_pp": 4289, "gongsi": null, "src": "서초동 1317-14 진명빌딩 매각제안서 (2026-12-28)", "name": "", "note": "", "region": "역삼동", "use": "업무시설"}, {"dong": "서초동", "jibun": "1307-4", "road": "서초대로73길 24", "amount": 1790.0, "date": "2025.10.31", "zone": "일반상업", "built": "1988", "scale": "–", "land_m2": 1982.3, "land_py": 599.6, "gfa_m2": 1998.35, "gfa_py": 604.5, "land_pp": 29853, "gfa_pp": 29611, "gongsi": null, "src": "서초동 1317-14 진명빌딩 매각제안서 (2026-12-28)", "name": "", "note": "", "region": "서초·반포", "use": "제2종근생"}, {"dong": "청담동", "jibun": "85-4", "road": "선릉로 818", "amount": 1597.0, "date": "2026.06.30", "zone": "제3종일반주거", "built": "2000.07", "scale": "B4/6F", "land_m2": 2454.5, "land_py": 742.49, "gfa_m2": 14588.14, "gfa_py": 4412.91, "land_pp": 21509, "gfa_pp": 3619, "gongsi": 151, "src": "청담동 40-3 화일빌딩 매각제안서 (2026-12-31)", "name": "디자이너 크럽", "note": "", "region": "청담동", "use": ""}, {"dong": "논현동", "jibun": "211-14", "road": "언주로 637", "amount": 1294.0, "date": "2025.12.30", "zone": "일반상업", "built": "2019.04", "scale": "B6/18F", "land_m2": 919.5, "land_py": 278.15, "gfa_m2": 12035.53, "gfa_py": 3640.75, "land_pp": 46522, "gfa_pp": 3554, "gongsi": 388, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "청담동", "jibun": "1", "road": "선릉로 762", "amount": 1103.1, "date": "2026.06.23", "zone": "일반상업·제3종", "built": "2025.05", "scale": "B4/16F", "land_m2": 795.2, "land_py": 240.55, "gfa_m2": 6998.6, "gfa_py": 2117.08, "land_pp": 45857, "gfa_pp": 5210, "gongsi": 217, "src": "청담동 40-3 화일빌딩 매각제안서 (2026-12-31)", "name": "Cheongdam ONE", "note": "", "region": "청담동", "use": ""}, {"dong": "청담동", "jibun": "1", "road": "선릉로 762", "amount": 1103.1, "date": "2026.08.03", "zone": "일반상업·제3종", "built": "2025.05", "scale": "B4/16F", "land_m2": 795.2, "land_py": 240.55, "gfa_m2": 6998.6, "gfa_py": 2117.08, "land_pp": 45857, "gfa_pp": 5210, "gongsi": 217, "src": "청담동 40-3 화일빌딩 매각제안서 (2026-12-31)", "name": "Cheongdam ONE", "note": "", "region": "청담동", "use": ""}, {"dong": "청담동", "jibun": "41", "road": "선릉로 704", "amount": 1028.0, "date": "2022.08.30", "zone": "일반상업", "built": "1995.11", "scale": "B4/12F", "land_m2": 892.0, "land_py": 269.83, "gfa_m2": 9078.78, "gfa_py": 2746.33, "land_pp": 38098, "gfa_pp": 3743, "gongsi": 261, "src": "청담동 40-3 화일빌딩 매각제안서 (2026-12-31)", "name": "청담빌딩", "note": "", "region": "청담동", "use": ""}, {"dong": "논현동", "jibun": "55-16", "road": "", "amount": 822.0, "date": "2025.04", "zone": "제3종일반주거", "built": "1975.10", "scale": "B1/3F", "land_m2": 1053.1, "land_py": 318.56, "gfa_m2": 1551.48, "gfa_py": 469.32, "land_pp": 25804, "gfa_pp": 17515, "gongsi": 347, "src": "논현동 125-2 연빌딩 매각제안서 (2026-12-29)", "name": "", "note": "토지 거래", "region": "논현동", "use": ""}, {"dong": "서초구 반포동", "jibun": "706-8", "road": "", "amount": 665.3, "date": "2025.06", "zone": "노선상업지역", "built": "1978.09", "scale": "B1/5F", "land_m2": 852.5, "land_py": 257.88, "gfa_m2": 2043.36, "gfa_py": 618.12, "land_pp": 25799, "gfa_pp": 10763, "gongsi": 175, "src": "논현동 125-2 연빌딩 매각제안서 (2026-12-29)", "name": "", "note": "", "region": "서초·반포", "use": ""}, {"dong": "논현동", "jibun": "165-5", "road": "강남대로 496", "amount": 650.0, "date": "2024.07.01", "zone": "", "built": "1985", "scale": "–", "land_m2": null, "land_py": 233.9, "gfa_m2": null, "gfa_py": 972.8, "land_pp": 27790, "gfa_pp": 6682, "gongsi": null, "src": "동양빌딩 인근 실거래 — 국토교통부 실거래가 공개시스템 · 서울부동산정보광장 (2026-12-22 조회)", "name": "", "note": "중개", "region": "논현동", "use": "업무시설"}, {"dong": "논현동", "jibun": "165-3", "road": "강남대로 498", "amount": 640.0, "date": "2025.02.18", "zone": "", "built": "1985", "scale": "–", "land_m2": null, "land_py": 166.1, "gfa_m2": null, "gfa_py": 601.4, "land_pp": 38531, "gfa_pp": 10642, "gongsi": null, "src": "동양빌딩 인근 실거래 — 국토교통부 실거래가 공개시스템 · 서울부동산정보광장 (2026-12-22 조회)", "name": "", "note": "직거래", "region": "논현동", "use": "제2종근생"}, {"dong": "역삼동", "jibun": "641-3", "road": "논현로 523", "amount": 503.0, "date": "2024.11.21", "zone": "", "built": "1988", "scale": "–", "land_m2": 1155.7, "land_py": 349.6, "gfa_m2": 4033.26, "gfa_py": 1220.1, "land_pp": 14388, "gfa_pp": 4123, "gongsi": null, "src": "역삼동 797-26 더스타앤샵빌딩 매각제안서 (2026-12-28)", "name": "", "note": "중개거래", "region": "역삼동", "use": "업무시설"}, {"dong": "서초동", "jibun": "1307-16", "road": "강남대로65길 9", "amount": 450.0, "date": "2025.09.30", "zone": "일반상업", "built": "1986", "scale": "–", "land_m2": 327.3, "land_py": 99.0, "gfa_m2": 904.05, "gfa_py": 273.5, "land_pp": 45455, "gfa_pp": 16453, "gongsi": null, "src": "서초동 1317-14 진명빌딩 매각제안서 (2026-12-28)", "name": "", "note": "", "region": "서초·반포", "use": "제1종근생"}, {"dong": "역삼동", "jibun": "641-9", "road": "논현로 517", "amount": 380.0, "date": "2024.06.04", "zone": "", "built": "2003", "scale": "–", "land_m2": 530.3, "land_py": 160.4, "gfa_m2": 2355.89, "gfa_py": 712.7, "land_pp": 23691, "gfa_pp": 5332, "gongsi": null, "src": "역삼동 797-26 더스타앤샵빌딩 매각제안서 (2026-12-28)", "name": "", "note": "중개거래", "region": "역삼동", "use": "제1종근생"}, {"dong": "청담동", "jibun": "131-16", "road": "영동대로 728", "amount": 370.0, "date": "2024.11", "zone": "일반상업·제3종", "built": "1994", "scale": "–", "land_m2": 520.2, "land_py": 157.36, "gfa_m2": 1565.72, "gfa_py": 473.63, "land_pp": 23513, "gfa_pp": 7812, "gongsi": 207, "src": "청담동 131-12 CD빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "청담동", "use": ""}, {"dong": "논현동", "jibun": "164-9", "road": "강남대로 508", "amount": 365.0, "date": "2025.09.30", "zone": "", "built": "1994", "scale": "–", "land_m2": null, "land_py": 128.3, "gfa_m2": null, "gfa_py": 733.4, "land_pp": 28449, "gfa_pp": 4977, "gongsi": null, "src": "동양빌딩 인근 실거래 — 국토교통부 실거래가 공개시스템 · 서울부동산정보광장 (2026-12-22 조회)", "name": "", "note": "중개", "region": "논현동", "use": "제1종근생"}, {"dong": "논현동", "jibun": "86-6", "road": "논현로132길 9", "amount": 365.0, "date": "2026.01.14", "zone": "제3종일반주거", "built": "1999.05", "scale": "B1/8F", "land_m2": 794.2, "land_py": 240.25, "gfa_m2": 3072.38, "gfa_py": 929.39, "land_pp": 15193, "gfa_pp": 3927, "gongsi": 229, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "청담동", "jibun": "125-24", "road": "압구정로79길 58", "amount": 360.0, "date": "2024.04", "zone": "제3종일반주거", "built": "2003.12", "scale": "B2/5F", "land_m2": 654.5, "land_py": 197.99, "gfa_m2": 2482.93, "gfa_py": 751.08, "land_pp": 18183, "gfa_pp": 4793, "gongsi": 223, "src": "청담동 131-12 CD빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "청담동", "use": ""}, {"dong": "논현동", "jibun": "208-6", "road": "", "amount": 357.9, "date": "2025.04", "zone": "준주거", "built": "–", "scale": "–", "land_m2": 561.8, "land_py": 169.94, "gfa_m2": null, "gfa_py": null, "land_pp": 21060, "gfa_pp": null, "gongsi": 215, "src": "논현동 125-2 연빌딩 매각제안서 (2026-12-29)", "name": "", "note": "토지 거래", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "234-8", "road": "논현로 610", "amount": 345.0, "date": "2026.06", "zone": "제3종일반주거", "built": "1992.09", "scale": "B2/6F", "land_m2": 716.0, "land_py": 216.59, "gfa_m2": 3010.56, "gfa_py": 910.69, "land_pp": 15929, "gfa_pp": 3788, "gongsi": 184, "src": "논현동 213-5 제이에스빌딩 매각제안서 (2026-12-29)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "208-7", "road": "학동로 218", "amount": 340.0, "date": "2026.11.12", "zone": "준주거", "built": "1980.11", "scale": "B1/4F", "land_m2": 520.4, "land_py": 157.42, "gfa_m2": 1374.33, "gfa_py": 415.73, "land_pp": 21598, "gfa_pp": 8178, "gongsi": 188, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "서초동", "jibun": "1307-11", "road": "서초대로75길 23", "amount": 300.0, "date": "2026.09.30", "zone": "일반상업", "built": "1997", "scale": "–", "land_m2": 317.1, "land_py": 95.9, "gfa_m2": 819.64, "gfa_py": 247.9, "land_pp": 31283, "gfa_pp": 12102, "gongsi": null, "src": "서초동 1317-14 진명빌딩 매각제안서 (2026-12-28)", "name": "", "note": "", "region": "서초·반포", "use": "제2종근생"}, {"dong": "역삼동", "jibun": "826-7·826-62", "road": "테헤란로2길 32", "amount": 292.5, "date": "2026.09.11", "zone": "일반상업", "built": "2026", "scale": "–", "land_m2": 214.0, "land_py": 64.7, "gfa_m2": 1999.97, "gfa_py": 605.0, "land_pp": 45209, "gfa_pp": 4835, "gongsi": null, "src": "서초동 1317-14 진명빌딩 매각제안서 (2026-12-28)", "name": "", "note": "각 292.5억 · 의원", "region": "역삼동", "use": "제1종근생"}, {"dong": "논현동", "jibun": "30-9", "road": "논현로139길 20", "amount": 290.0, "date": "2026.03.27", "zone": "제1종일반주거", "built": "2024.02", "scale": "B2/4F", "land_m2": 640.9, "land_py": 193.87, "gfa_m2": 1813.09, "gfa_py": 548.46, "land_pp": 14958, "gfa_pp": 5288, "gongsi": 406, "src": "논현동 38-8 씨플레이스 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "역삼동", "jibun": "659-1", "road": "논현로 560", "amount": 280.0, "date": "2026.11.09", "zone": "", "built": "1986", "scale": "–", "land_m2": 452.2, "land_py": 136.8, "gfa_m2": 1042.35, "gfa_py": 315.3, "land_pp": 20468, "gfa_pp": 8880, "gongsi": null, "src": "역삼동 797-26 더스타앤샵빌딩 매각제안서 (2026-12-28)", "name": "", "note": "직거래", "region": "역삼동", "use": "제2종근생"}, {"dong": "논현동", "jibun": "141-2", "road": "학동로2길 11", "amount": 275.0, "date": "2026.07.21", "zone": "제2종일반주거", "built": "1989.02", "scale": "B2/6F", "land_m2": 570.1, "land_py": 172.46, "gfa_m2": 1932.85, "gfa_py": 584.69, "land_pp": 15946, "gfa_pp": 4703, "gongsi": 221, "src": "논현동 54-1 빅슨빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "청담동", "jibun": "71", "road": "학동로97길 30", "amount": 266.0, "date": "2025.12", "zone": "제3종일반주거", "built": "2004.07", "scale": "B2/6F", "land_m2": 499.5, "land_py": 151.1, "gfa_m2": 2031.9, "gfa_py": 614.65, "land_pp": 17604, "gfa_pp": 4328, "gongsi": 270, "src": "청담동 131-12 CD빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "청담동", "use": ""}, {"dong": "논현동", "jibun": "238-10", "road": "학동로 308", "amount": 250.0, "date": "2026.03.03", "zone": "제3종일반주거", "built": "1988.04", "scale": "B1/5F", "land_m2": 459.1, "land_py": 138.88, "gfa_m2": 1266.59, "gfa_py": 383.14, "land_pp": 18001, "gfa_pp": 6525, "gongsi": 208, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "역삼동", "jibun": "668-17", "road": "논현로 512", "amount": 245.0, "date": "2025.06.25", "zone": "", "built": "1981", "scale": "–", "land_m2": 314.7, "land_py": 95.2, "gfa_m2": 593.49, "gfa_py": 179.5, "land_pp": 25735, "gfa_pp": 13649, "gongsi": null, "src": "역삼동 797-26 더스타앤샵빌딩 매각제안서 (2026-12-28)", "name": "", "note": "중개거래", "region": "역삼동", "use": "제2종근생"}, {"dong": "논현동", "jibun": "240-2", "road": "학동로 326", "amount": 234.0, "date": "2025.12", "zone": "제3종일반주거", "built": "1983.09", "scale": "B1/5F", "land_m2": 389.3, "land_py": 117.76, "gfa_m2": 1043.57, "gfa_py": 315.68, "land_pp": 19871, "gfa_pp": 7413, "gongsi": 204, "src": "논현동 213-5 제이에스빌딩 매각제안서 (2026-12-29)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "청담동", "jibun": "132-15", "road": "학동로101길 19", "amount": 207.0, "date": "2025.11", "zone": "제3종일반주거", "built": "1988", "scale": "–", "land_m2": 496.0, "land_py": 150.04, "gfa_m2": 1481.48, "gfa_py": 448.15, "land_pp": 13796, "gfa_pp": 4619, "gongsi": 210, "src": "청담동 131-12 CD빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "청담동", "use": ""}, {"dong": "논현동", "jibun": "53-5", "road": "학동로 115", "amount": 200.0, "date": "2025.06.16", "zone": "제3종일반주거", "built": "1981.11", "scale": "B1/4F", "land_m2": 298.5, "land_py": 90.3, "gfa_m2": 593.0, "gfa_py": 179.38, "land_pp": 22148, "gfa_pp": 11150, "gongsi": 296, "src": "논현동 125-2 연빌딩 매각제안서 (2026-12-29)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "86-15", "road": "학동로31길 13", "amount": 183.5, "date": "2025.10.27", "zone": "제3종일반주거", "built": "2003.09", "scale": "B1/6F", "land_m2": 332.4, "land_py": 100.55, "gfa_m2": 1019.46, "gfa_py": 308.39, "land_pp": 18250, "gfa_pp": 5950, "gongsi": 412, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "191-14", "road": "논현로 617", "amount": 183.0, "date": "2026.08", "zone": "제3종일반주거", "built": "2015.04", "scale": "B1/8F", "land_m2": 330.7, "land_py": 100.04, "gfa_m2": 976.2, "gfa_py": 295.3, "land_pp": 18293, "gfa_pp": 6197, "gongsi": 212, "src": "논현동 213-5 제이에스빌딩 매각제안서 (2026-12-29)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "15-9", "road": "강남대로146길 37", "amount": 182.0, "date": "2026.05", "zone": "제1종일반주거", "built": "2011.07", "scale": "B2/4F", "land_m2": 510.1, "land_py": 154.31, "gfa_m2": 1547.46, "gfa_py": 468.11, "land_pp": 11794, "gfa_pp": 3888, "gongsi": 279, "src": "논현동 42-9 엠브이타워 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "역삼동", "jibun": "667-6", "road": "논현로 540", "amount": 177.0, "date": "2025.03.03", "zone": "", "built": "1986", "scale": "–", "land_m2": 321.9, "land_py": 97.4, "gfa_m2": 780.5, "gfa_py": 236.1, "land_pp": 18172, "gfa_pp": 7497, "gongsi": null, "src": "역삼동 797-26 더스타앤샵빌딩 매각제안서 (2026-12-28)", "name": "", "note": "중개거래", "region": "역삼동", "use": "제1종근생"}, {"dong": "청담동", "jibun": "131-2", "road": "영동대로142길 8", "amount": 175.0, "date": "2025.07", "zone": "제3종일반주거", "built": "2022.11", "scale": "B2/6F", "land_m2": 265.7, "land_py": 80.37, "gfa_m2": 1036.64, "gfa_py": 313.58, "land_pp": 21774, "gfa_pp": 5581, "gongsi": 289, "src": "청담동 131-12 CD빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "청담동", "use": ""}, {"dong": "논현동", "jibun": "175-3", "road": "논현로 635", "amount": 171.0, "date": "2026.03", "zone": "제3종일반주거", "built": "1986.07", "scale": "B1/5F", "land_m2": 272.6, "land_py": 82.46, "gfa_m2": 737.99, "gfa_py": 223.24, "land_pp": 20737, "gfa_pp": 7660, "gongsi": 282, "src": "논현동 213-5 제이에스빌딩 매각제안서 (2026-12-29)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "7-10", "road": "도산대로26길 8", "amount": 170.0, "date": "2026.03", "zone": "제3종일반주거", "built": "1992.03", "scale": "B2/5F", "land_m2": 369.1, "land_py": 111.65, "gfa_m2": 1418.46, "gfa_py": 429.08, "land_pp": 15226, "gfa_pp": 3962, "gongsi": 253, "src": "논현동 38-8 씨플레이스 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "86-9", "road": "논현로134길 10", "amount": 165.0, "date": "2024.11.05", "zone": "제3종일반주거", "built": "2008.02", "scale": "B1/7F", "land_m2": 387.7, "land_py": 117.28, "gfa_m2": 1250.16, "gfa_py": 378.17, "land_pp": 14069, "gfa_pp": 4363, "gongsi": 307, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "52-5", "road": "학동로 113", "amount": 140.0, "date": "2024.08.08", "zone": "제3종일반주거", "built": "1975.08", "scale": "B1/4F", "land_m2": 227.8, "land_py": 68.91, "gfa_m2": 599.51, "gfa_py": 181.35, "land_pp": 20316, "gfa_pp": 7720, "gongsi": 256, "src": "논현동 54-1 빅슨빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "85-4", "road": "언주로133길 27", "amount": 138.0, "date": "2024.04.25", "zone": "제1종일반주거", "built": "2017.02", "scale": "B2/4F", "land_m2": 329.3, "land_py": 99.61, "gfa_m2": 947.61, "gfa_py": 286.65, "land_pp": 13854, "gfa_pp": 4814, "gongsi": 279, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "39-12", "road": "논현로135길 29", "amount": 137.0, "date": "2026.03.04", "zone": "제2종일반주거", "built": "2014.12", "scale": "B2/5F", "land_m2": 298.4, "land_py": 90.27, "gfa_m2": 992.97, "gfa_py": 300.37, "land_pp": 15177, "gfa_pp": 4561, "gongsi": 328, "src": "논현동 38-8 씨플레이스 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "133", "road": "학동로20길 21", "amount": 135.0, "date": "2024.01", "zone": "제2종일반주거", "built": "1995.12", "scale": "B1/6F", "land_m2": 341.5, "land_py": 103.3, "gfa_m2": 1081.35, "gfa_py": 327.11, "land_pp": 13069, "gfa_pp": 4127, "gongsi": 254, "src": "논현동 42-9 엠브이타워 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "청담동", "jibun": "40-28", "road": "선릉로 712", "amount": 131.0, "date": "2024.04.29", "zone": "제3종일반주거", "built": "1977.09", "scale": "B1/4F", "land_m2": 233.6, "land_py": 70.66, "gfa_m2": 631.39, "gfa_py": 191.0, "land_pp": 18539, "gfa_pp": 6859, "gongsi": 175, "src": "청담동 40-3 화일빌딩 매각제안서 (2026-12-31)", "name": "", "note": "", "region": "청담동", "use": ""}, {"dong": "논현동", "jibun": "125-5", "road": "학동로 144", "amount": 128.0, "date": "2024.09.24", "zone": "제3종일반주거", "built": "1984.10", "scale": "B1/4F", "land_m2": 202.2, "land_py": 61.17, "gfa_m2": 501.89, "gfa_py": 151.82, "land_pp": 20925, "gfa_pp": 8431, "gongsi": 323, "src": "논현동 125-2 연빌딩 매각제안서 (2026-12-29)", "name": "모티브매장", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "215-10", "road": "논현로 658-1", "amount": 127.2, "date": "2026.04.09", "zone": "제3종일반주거", "built": "1992.08", "scale": "B1/2F", "land_m2": 294.6, "land_py": 89.12, "gfa_m2": 248.5, "gfa_py": 75.17, "land_pp": 14273, "gfa_pp": 16922, "gongsi": 247, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "48-6", "road": "강남대로132길 11", "amount": 127.0, "date": "2025.08.08", "zone": "제2종일반주거", "built": "1997.10", "scale": "B1/5F", "land_m2": 336.1, "land_py": 101.67, "gfa_m2": 1006.06, "gfa_py": 304.33, "land_pp": 12491, "gfa_pp": 4173, "gongsi": 230, "src": "논현동 42-9 엠브이타워 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "213-10", "road": "논현로128길 26", "amount": 125.0, "date": "2024.11.21", "zone": "제3종일반주거", "built": "1990.12", "scale": "B1/4F", "land_m2": 247.6, "land_py": 74.9, "gfa_m2": 598.38, "gfa_py": 181.01, "land_pp": 16689, "gfa_pp": 6906, "gongsi": 279, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "37-9", "road": "논현로131길 10", "amount": 125.0, "date": "2025.09.12", "zone": "제3종일반주거", "built": "1990.10", "scale": "B1/4F", "land_m2": 283.2, "land_py": 85.67, "gfa_m2": 767.61, "gfa_py": 232.2, "land_pp": 14591, "gfa_pp": 5383, "gongsi": 230, "src": "논현동 35-18 시온타워 매각제안서 (2026-12-31)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "213-32", "road": "논현로126길 9", "amount": 120.0, "date": "2025.10.01", "zone": "제3종일반주거", "built": "1990.05", "scale": "B1/5F", "land_m2": 361.6, "land_py": 109.38, "gfa_m2": 1004.07, "gfa_py": 303.73, "land_pp": 10971, "gfa_pp": 3951, "gongsi": 240, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "219-8", "road": "학동로38길 42", "amount": 110.0, "date": "2025.09.25", "zone": "제2종일반주거", "built": "2019.12", "scale": "B1/6F", "land_m2": 267.3, "land_py": 80.86, "gfa_m2": 687.48, "gfa_py": 207.96, "land_pp": 13604, "gfa_pp": 5289, "gongsi": 335, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "213", "road": "학동로30길", "amount": 108.0, "date": "2026.01.15", "zone": "제3종일반주거", "built": "1978", "scale": "–", "land_m2": 228.4, "land_py": 69.09, "gfa_m2": 246.12, "gfa_py": 74.45, "land_pp": 15632, "gfa_pp": 14506, "gongsi": 268, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "73-3", "road": "논현로146길 20", "amount": 97.5, "date": "2026.07", "zone": "제2종일반주거", "built": "2024.03", "scale": "B2/5F", "land_m2": 191.4, "land_py": 57.9, "gfa_m2": 618.49, "gfa_py": 187.09, "land_pp": 16839, "gfa_pp": 5211, "gongsi": 429, "src": "논현동 38-8 씨플레이스 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "34-6", "road": "도산대로26길 55", "amount": 93.0, "date": "2024.09.04", "zone": "제3종일반주거", "built": "2009.01", "scale": "B1/5F", "land_m2": 229.9, "land_py": 69.54, "gfa_m2": 599.77, "gfa_py": 181.43, "land_pp": 13374, "gfa_pp": 5126, "gongsi": 294, "src": "논현동 35-18 시온타워 매각제안서 (2026-12-31)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "73-31", "road": "도산대로30길 33-1", "amount": 90.0, "date": "2026.04", "zone": "제2종일반주거", "built": "2022.05", "scale": "B2/5F", "land_m2": 184.1, "land_py": 55.69, "gfa_m2": 562.44, "gfa_py": 170.14, "land_pp": 16161, "gfa_pp": 5290, "gongsi": 350, "src": "논현동 38-8 씨플레이스 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "139-34", "road": "학동로6길 29", "amount": 88.0, "date": "2026.10.09", "zone": "제2종일반주거", "built": "1986.07", "scale": "B1/4F", "land_m2": 245.4, "land_py": 74.23, "gfa_m2": 595.97, "gfa_py": 180.28, "land_pp": 11855, "gfa_pp": 4881, "gongsi": 249, "src": "논현동 54-1 빅슨빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "123-1", "road": "학동로6길 3", "amount": 83.0, "date": "2026.04.16", "zone": "제3종일반주거", "built": "1981.06", "scale": "B1/4F", "land_m2": 213.3, "land_py": 64.52, "gfa_m2": 409.26, "gfa_py": 123.8, "land_pp": 12864, "gfa_pp": 6704, "gongsi": 227, "src": "논현동 42-9 엠브이타워 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "37-11", "road": "논현로131길 6-3", "amount": 79.5, "date": "2026.04.17", "zone": "제3종일반주거", "built": "1996.10", "scale": "B1/3F", "land_m2": 268.5, "land_py": 81.22, "gfa_m2": 620.07, "gfa_py": 187.57, "land_pp": 9788, "gfa_pp": 4238, "gongsi": 230, "src": "논현동 35-18 시온타워 매각제안서 (2026-12-31)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "214-24", "road": "논현로124길 27", "amount": 79.0, "date": "2024.06.21", "zone": "제3종일반주거", "built": "1991.04", "scale": "B1/5F", "land_m2": 218.0, "land_py": 65.94, "gfa_m2": 631.94, "gfa_py": 191.16, "land_pp": 11981, "gfa_pp": 4133, "gongsi": 256, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "217-4", "road": "논현로122길 11", "amount": 77.0, "date": "2025.11.24", "zone": "제2종일반주거", "built": "2024.08", "scale": "B2/5F", "land_m2": 175.8, "land_py": 53.18, "gfa_m2": 596.08, "gfa_py": 180.31, "land_pp": 14479, "gfa_pp": 4270, "gongsi": 352, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "156-27", "road": "학동로26길 54", "amount": 73.0, "date": "2026.08", "zone": "제1종일반주거", "built": "2023.05", "scale": "B1/4F", "land_m2": 252.0, "land_py": 76.23, "gfa_m2": 547.32, "gfa_py": 165.56, "land_pp": 9576, "gfa_pp": 4409, "gongsi": 300, "src": "논현동 38-8 씨플레이스 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "139-1", "road": "학동로12길 16", "amount": 64.0, "date": "2025.12.11", "zone": "제2종일반주거", "built": "2007.06", "scale": "B1/5F", "land_m2": 190.7, "land_py": 57.69, "gfa_m2": 476.58, "gfa_py": 144.17, "land_pp": 11094, "gfa_pp": 4439, "gongsi": 325, "src": "논현동 42-9 엠브이타워 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "212-15", "road": "학동로34길 19", "amount": 61.5, "date": "2026.03.10", "zone": "제3종일반주거", "built": "1993.07", "scale": "B1/5F", "land_m2": 196.9, "land_py": 59.56, "gfa_m2": 491.92, "gfa_py": 148.81, "land_pp": 10326, "gfa_pp": 4133, "gongsi": 239, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "217-11", "road": "논현로124길 12-5", "amount": 60.5, "date": "2025.09.18", "zone": "제2종일반주거", "built": "2025.01", "scale": "B1/5F", "land_m2": 170.0, "land_py": 51.43, "gfa_m2": 411.94, "gfa_py": 124.61, "land_pp": 11764, "gfa_pp": 4855, "gongsi": 325, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "136-31", "road": "강남대로128길 66", "amount": 47.0, "date": "2026.06.18", "zone": "제2종일반주거", "built": "2003.07", "scale": "5F", "land_m2": 162.6, "land_py": 49.19, "gfa_m2": 349.43, "gfa_py": 105.7, "land_pp": 9555, "gfa_pp": 4447, "gongsi": 285, "src": "논현동 38-8 씨플레이스 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "217-29", "road": "논현로122길 23-1", "amount": 46.0, "date": "2025.01.10", "zone": "제2종일반주거", "built": "1996.11", "scale": "B1/3F", "land_m2": 225.7, "land_py": 68.27, "gfa_m2": 399.63, "gfa_py": 120.89, "land_pp": 6738, "gfa_pp": 3805, "gongsi": 236, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}, {"dong": "논현동", "jibun": "89-20", "road": "학동로 223-9", "amount": 37.7, "date": "2026.02.03", "zone": "제3종일반주거", "built": "1987.07", "scale": "B1/3F", "land_m2": 89.1, "land_py": 26.95, "gfa_m2": 181.17, "gfa_py": 54.8, "land_pp": 13989, "gfa_pp": 6880, "gongsi": 349, "src": "논현동 212-2 진빌딩 매각제안서 (2026-12-30)", "name": "", "note": "", "region": "논현동", "use": ""}];
+
+const REGIONS = ['전체', '논현동', '청담동', '역삼동', '서초·반포'];
+const AMOUNTS = [
+  ['전체', null],
+  ['100억 미만', [0, 100]],
+  ['100~300억', [100, 300]],
+  ['300~600억', [300, 600]],
+  ['600억 이상', [600, Infinity]]
+];
+let fRegion = '전체';
+let fAmount = '전체';
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+function fmtAmt(a) {
+  return a.toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + '억';
+}
+function fmtNum(n) {
+  return Math.round(n).toLocaleString('ko-KR');
+}
+
+function renderCaseChips() {
+  const rc = document.getElementById('regionChips');
+  rc.innerHTML = '';
+  REGIONS.forEach((r) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (r === fRegion ? ' active' : '');
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', r === fRegion ? 'true' : 'false');
+    b.textContent = r === '전체' ? '전체' : r;
+    b.addEventListener('click', () => { fRegion = r; renderCaseChips(); renderCases(); });
+    rc.appendChild(b);
+  });
+  const ac = document.getElementById('amountChips');
+  ac.innerHTML = '';
+  AMOUNTS.forEach(([label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (label === fAmount ? ' active' : '');
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', label === fAmount ? 'true' : 'false');
+    b.textContent = label;
+    b.addEventListener('click', () => { fAmount = label; renderCaseChips(); renderCases(); });
+    ac.appendChild(b);
+  });
+}
+
+function renderCases() {
+  const range = (AMOUNTS.find(([l]) => l === fAmount) || [null, null])[1];
+  const list = CASES.filter((c) => {
+    if (fRegion !== '전체' && c.region !== fRegion) return false;
+    if (range && !(c.amount >= range[0] && c.amount < range[1])) return false;
+    return true;
+  });
+  document.getElementById('casesCount').textContent = '거래사례 ' + list.length + '건 · 금액 높은 순';
+  const wrap = document.getElementById('casesWrap');
+  if (!list.length) {
+    wrap.innerHTML = '<div class="cases-empty">해당 조건의 거래사례가 없습니다.</div>';
+    return;
+  }
+  wrap.innerHTML = list.map((c) => {
+    const title = esc(c.dong + ' ' + c.jibun) + (c.name ? ' · ' + esc(c.name) : '');
+    const road = c.road ? '<span class="road">' + esc(c.road) + '</span>' : '';
+    const line1 = [c.date, c.zone, c.use, (c.built && c.built !== '-' && c.built !== '–' ? c.built + ' 준공' : ''), (c.scale && c.scale !== '-' && c.scale !== '–' ? c.scale : ''), c.note]
+      .filter(Boolean).map(esc).join(' · ');
+    const area = '대지 ' + c.land_py + '평' + (c.land_m2 ? ' (' + c.land_m2 + '㎡)' : '') +
+      (c.gfa_py ? ' · 연 ' + c.gfa_py + '평' + (c.gfa_m2 ? ' (' + c.gfa_m2 + '㎡)' : '') : '');
+    const unit = ['대지 ' + fmtNum(c.land_pp) + '만원/평',
+      (c.gfa_pp ? '연면적 ' + fmtNum(c.gfa_pp) + '만원/평' : ''),
+      (c.gongsi ? '공시지가 대비 ' + c.gongsi + '%' : '')].filter(Boolean).join(' · ');
+    return '<article class="case">' +
+      '<div class="case-top"><span class="cname">' + title + road + '</span><span class="camt">' + fmtAmt(c.amount) + '</span></div>' +
+      '<div class="cline">' + line1 + '</div>' +
+      '<div class="cline">' + area + '</div>' +
+      '<div class="cunit">' + unit + '</div>' +
+      '<div class="csrc">출처: ' + esc(c.src) + '</div>' +
+    '</article>';
+  }).join('');
+}
+
+renderCaseChips();
+renderCases();
+})();
+
+/* ============================================================
+   메뉴 탭 전환
+   ============================================================ */
+(function () {
+  var tabs = document.querySelectorAll('#navTabs button');
+  var views = document.querySelectorAll('.view');
+  function showView(name) {
+    views.forEach(function (v) { v.classList.toggle('active', v.id === 'view-' + name); });
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-view') === name;
+      t.classList.toggle('active', on);
+      if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    if (name !== 'sale' && document.body.classList.contains('show-detail')) { if (typeof closeDetail === 'function') closeDetail(); }
+    window.scrollTo(0, 0);
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { showView(t.getAttribute('data-view')); });
+  });
+  var bh = document.getElementById('brandHome');
+  if (bh) bh.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo(0, 0); });
+})();
+</script>
+</body>
+</html>
