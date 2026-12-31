@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>화일빌딩 240억</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ERA 코리아">
+<meta property="og:url" content="https://erakorea1976.github.io/hwail/">
+<meta property="og:image" content="https://erakorea1976.github.io/hwail/img/cover.jpg">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="795">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://erakorea1976.github.io/hwail/">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&display=swap" rel="stylesheet">
+<meta property="og:title" content="화일빌딩 240억 · 청담동 40-3">
+<meta property="og:description" content="선릉로 대로변 · 강남구청역 도보 3분 · 매매 240억 원">
+
+<style>
+  /*
+    Concept options considered:
+    1) Architectural monograph on warm alabaster paper (#F7F5F0) with deep ink charcoal & ERA crimson accent
+    2) Real estate signboard poster in heavy navy/red blocks
+    3) Minimal glass gallery frame on pure white
+    Chosen: (1) Architectural monograph — matches an artist's gallery-style quiet authority (nyonchic feel) while keeping commercial real estate numbers razor-sharp and effortless to read on KakaoTalk mobile links.
+    Ground: #F7F5F0 warm alabaster · Ink: #181D26 · Accent: #B81D33 (ERA crimson) & #1B2848 (ERA navy).
+  */
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --ink: #181D26;
+    --ink-2: #4B5362;
+    --ink-3: #767E8C;
+    --line: #E4DFD5;
+    --navy: #1B2848;
+    --crimson: #B81D33;
+    --crimson-soft: #F9EBED;
+    --navy-soft: #EDF0F6;
+    --serif: 'Hahmlet', Georgia, serif;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Top sticky nav */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(247, 245, 240, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.02em;
+  }
+  .brand img { height: 28px; width: auto; display: block; }
+  .nav-links {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
+    color: var(--ink-2);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 6px 2px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .nav-links a:hover { color: var(--crimson); }
+
+  /* Container */
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+
+  /* Hero */
+  .hero {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 18px 28px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    align-items: end;
+  }
+  @media (min-width: 820px) {
+    .hero {
+      grid-template-columns: 1.05fr 0.95fr;
+      padding: 40px 18px 48px;
+      gap: 44px;
+      align-items: center;
+    }
+  }
+  .hero-photo {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: #DDD8CE;
+  }
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--crimson);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .hero-copy h1 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 6.5vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .hero-addr {
+    margin-top: 8px;
+    font-size: 15px;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .price-block {
+    margin-top: 22px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .price-drop {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--crimson);
+    background: var(--crimson-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .price-main {
+    font-family: var(--sans);
+    font-size: clamp(34px, 7vw, 44px);
+    font-weight: 800;
+    color: var(--crimson);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .price-main span { font-size: 15px; font-weight: 600; color: var(--ink-2); margin-left: 6px; }
+  .price-sub {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .price-sub strong { color: var(--ink); font-weight: 700; }
+
+  .metrics-strip {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .metric-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 12px;
+  }
+  .metric-box .k { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+  .metric-box .v { font-size: 15px; color: var(--ink); font-weight: 800; margin-top: 3px; letter-spacing: -0.02em; }
+  .hero-cta {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+  }
+  .btn-primary, .btn-outline {
+    flex: 1;
+    min-height: 48px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .btn-primary { background: var(--navy); color: #fff; border: 1px solid var(--navy); }
+  .btn-outline { background: transparent; color: var(--ink); border: 1px solid #C9C3B8; }
+  .btn-primary:active, .btn-outline:active { transform: scale(0.98); opacity: 0.9; }
+
+  /* Sections */
+  section {
+    padding: 36px 0;
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 820px) { section { padding: 54px 0; } }
+  .sec-head {
+    margin-bottom: 20px;
+  }
+  .sec-head h2 {
+    font-family: var(--serif);
+    font-size: clamp(24px, 4.5vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .sec-head p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  /* Two-column helper */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 820px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  }
+
+  /* Spec table */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .spec-table tr { border-bottom: 1px solid #EFECE6; }
+  .spec-table tr:last-child { border-bottom: none; }
+  .spec-table th {
+    text-align: left;
+    padding: 11px 14px;
+    width: 34%;
+    background: #FAF8F4;
+    color: var(--ink-2);
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .spec-table td {
+    padding: 11px 14px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Map toggle */
+  .seg {
+    display: inline-flex;
+    background: #EAE5DC;
+    border-radius: 10px;
+    padding: 4px;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .seg button {
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 14px;
+    min-height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .seg button.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .map-frame {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .map-frame img { width: 100%; height: auto; display: block; }
+  .caption {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  /* Composition bars */
+  .comp-bar {
+    display: flex;
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .comp-legend {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .comp-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .comp-dot {
+    width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px;
+  }
+  .comp-item .name { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .comp-item .pct { font-size: 20px; font-weight: 800; color: var(--ink); margin-top: 2px; }
+  .comp-item .area { font-size: 11px; color: var(--ink-3); }
+
+  .floor-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .floor-table th {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+  }
+  .floor-table th:last-child, .floor-table td:last-child,
+  .floor-table th:nth-child(3), .floor-table td:nth-child(3) { text-align: right; }
+  .floor-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #EFECE6;
+    font-weight: 600;
+  }
+  .floor-table tr.total td {
+    background: var(--navy-soft);
+    font-weight: 800;
+    border-bottom: none;
+  }
+
+  /* Comparables interactive */
+  .comp-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+  .comp-chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .chip.subj.active { background: var(--crimson); border-color: var(--crimson); }
+
+  .comp-detail {
+    padding: 18px;
+  }
+  .comp-detail-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .comp-detail-top h3 { font-size: 19px; font-weight: 800; }
+  .comp-detail-top .amt { font-size: 20px; font-weight: 800; color: var(--crimson); white-space: nowrap; }
+  .comp-grid {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (min-width: 560px) { .comp-grid { grid-template-columns: repeat(3, 1fr); } }
+  .cg-item .k { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+  .cg-item .v { font-size: 14px; color: var(--ink); font-weight: 700; margin-top: 2px; }
+  .cg-item .v.red { color: var(--crimson); }
+  .cg-item .v.navy { color: var(--navy); }
+
+  .avg-banner {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--navy-soft);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .avg-banner strong { color: var(--crimson); }
+
+  /* Market 2x2 */
+  .mkt-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 680px) { .mkt-grid { grid-template-columns: 1fr 1fr; gap: 16px; } }
+  .mkt-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .mkt-num {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--crimson);
+    margin-bottom: 6px;
+  }
+  .mkt-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+  .mkt-card p { font-size: 14px; color: var(--ink-2); }
+  .mkt-card strong { color: var(--ink); }
+
+  .strat-list {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 780px) { .strat-list { grid-template-columns: repeat(3, 1fr); } }
+  .strat-item {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .strat-item h4 { font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+  .strat-item p { font-size: 13px; color: #DCE2EE; line-height: 1.55; }
+
+  /* Contact Footer */
+  .contact {
+    background: var(--navy);
+    color: #fff;
+    padding: 40px 18px calc(92px + env(safe-area-inset-bottom));
+    border-top: none;
+  }
+  @media (min-width: 820px) {
+    .contact { padding: 56px 18px 60px; }
+  }
+  .contact-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  @media (min-width: 760px) {
+    .contact-inner { grid-template-columns: 1.1fr 0.9fr; }
+  }
+  .contact-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .contact-brand .logo-bg {
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    display: inline-flex;
+  }
+  .contact-brand img { height: 28px; display: block; }
+  .contact h2 {
+    font-family: var(--serif);
+    font-size: clamp(22px, 4.5vw, 28px);
+    font-weight: 700;
+  }
+  .contact .person {
+    margin-top: 8px;
+    font-size: 15px;
+    color: #DCE2EE;
+    font-weight: 600;
+  }
+  .contact-btns {
+    display: grid;
+    gap: 10px;
+  }
+  .c-btn {
+    min-height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .c-btn.primary { background: #fff; color: var(--navy); }
+  .c-btn.secondary { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+  .legal {
+    max-width: 1080px;
+    margin: 26px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    font-size: 11px;
+    color: #B4BED2;
+    line-height: 1.6;
+  }
+
+  /* Mobile bottom CTA */
+  .mobile-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: rgba(27, 40, 72, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 10px;
+  }
+  .mobile-bar a {
+    flex: 1;
+    min-height: 46px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .mobile-bar .call { background: var(--crimson); color: #fff; }
+  .mobile-bar .info { background: #fff; color: var(--navy); }
+  @media (min-width: 820px) { .mobile-bar { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <img src="img/era_logo.png" alt="ERA Real Estate">
+      <span>화일빌딩</span>
+    </a>
+    <nav class="nav-links" aria-label="섹션 이동">
+      <a href="#overview">개요</a>
+      <a href="#floors">층별</a>
+      <a href="#comp">실거래</a>
+      <a href="#market">상권</a>
+      <a href="#contact">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="hero-photo">
+      <span class="hero-tag">SALE · 청담동 40-3</span>
+      <img src="img/cover.jpg" alt="청담동 화일빌딩 외관">
+    </div>
+
+    <div class="hero-copy">
+      <h1>화일빌딩</h1>
+      <p class="hero-addr">서울특별시 강남구 선릉로 718 · 강남구청역 도보 약 3분</p>
+
+      <div class="price-block">
+        <div class="price-drop">250억 → 240억 원 인하</div>
+        <div class="price-main">240억 원<span>건물분 부가세 별도</span></div>
+        <div class="price-sub">
+          <span>대지 평당 <strong>1억 7,177만 원</strong></span>
+          <span>연면적 평당 <strong>5,739만 원</strong></span>
+        </div>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <div class="k">대지면적</div>
+          <div class="v">139.72평</div>
+        </div>
+        <div class="metric-box">
+          <div class="k">연면적</div>
+          <div class="v">418.22평</div>
+        </div>
+        <div class="metric-box">
+          <div class="k">명도 조건</div>
+          <div class="v">3개층 협의</div>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn-primary" href="#contact">매매 문의하기</a>
+        <a class="btn-outline" href="#comp">선릉로 실거래 비교</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="overview">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>건물 개요 · 위치</h2>
+        <p>선릉로 대로변 정면 접면, 강남구청역(7호선·수인분당선) 4번 출구 직선 약 190m</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <table class="spec-table">
+            <tr><th>대지위치</th><td>서울 강남구 청담동 40-3</td></tr>
+            <tr><th>도로명주소</th><td>선릉로 718</td></tr>
+            <tr><th>용도지역</th><td>제3종일반주거지역</td></tr>
+            <tr><th>대지면적</th><td>461.9㎡ (139.72평)</td></tr>
+            <tr><th>연면적</th><td>1,382.54㎡ (418.22평)</td></tr>
+            <tr><th>건폐율 / 용적률</th><td>49.41% / 221.28%</td></tr>
+            <tr><th>건물규모</th><td>지상 5층 / 지하 1층</td></tr>
+            <tr><th>건축물주용도</th><td>제1종근린생활시설</td></tr>
+            <tr><th>주차 / 승강기</th><td>6대 / 승용 1대</td></tr>
+            <tr><th>사용승인일</th><td>1990. 3. 13.</td></tr>
+            <tr><th>공시지가 (2026.01)</th><td>32,390,000원/㎡</td></tr>
+            <tr><th>현 임대 (광고)</th><td>전층 만실 · 3개층 명도 조건</td></tr>
+          </table>
+        </div>
+
+        <div>
+          <div class="seg" role="tablist" aria-label="지도 범위 선택">
+            <button type="button" class="active" data-map="img/map_zoom.png" data-cap="확대 위치도 · 강남구청역(4번 출구) 직선 약 190m (© OpenStreetMap)">확대 위치도</button>
+            <button type="button" data-map="img/map_wide.png" data-cap="광역 위치도 · 선릉로 대로변·청담/학동사거리 축 (© OpenStreetMap)">광역 위치도</button>
+          </div>
+          <div class="map-frame">
+            <img id="locMapImg" src="img/map_zoom.png" alt="화일빌딩 위치도">
+          </div>
+          <p class="caption" id="locMapCap">확대 위치도 · 강남구청역(4번 출구) 직선 약 190m (© OpenStreetMap)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="floors">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>층별 현황 · 용도 구성</h2>
+        <p>건축HUB 건축물대장 기준 (2026.10)</p>
+      </div>
+
+      <div class="comp-bar" aria-label="용도별 면적 비율">
+        <div style="width:41.7%;background:#1B2848"></div>
+        <div style="width:32.2%;background:#B81D33"></div>
+        <div style="width:26.1%;background:#8D95A5"></div>
+      </div>
+      <div class="comp-legend">
+        <div class="comp-item">
+          <div class="name"><span class="comp-dot" style="background:#1B2848"></span>제2종근생</div>
+          <div class="pct">41.7%</div>
+          <div class="area">3~5F · 174.50평</div>
+        </div>
+        <div class="comp-item">
+          <div class="name"><span class="comp-dot" style="background:#B81D33"></span>제1종근생</div>
+          <div class="pct">32.2%</div>
+          <div class="area">1~2F · 134.68평</div>
+        </div>
+        <div class="comp-item">
+          <div class="name"><span class="comp-dot" style="background:#8D95A5"></span>체육장(탁구장)</div>
+          <div class="pct">26.1%</div>
+          <div class="area">B1 · 109.04평</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <table class="floor-table">
+          <thead>
+            <tr>
+              <th>층별</th>
+              <th>용도 (건축물대장)</th>
+              <th>면적 (㎡)</th>
+              <th>평</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>5F</td><td>제2종근린생활시설</td><td>120.45</td><td>36.44</td></tr>
+            <tr><td>4F</td><td>제2종근린생활시설 (제조업소)</td><td>228.21</td><td>69.03</td></tr>
+            <tr><td>3F</td><td>제2종근린생활시설 (사무소)</td><td>228.21</td><td>69.03</td></tr>
+            <tr><td>2F</td><td>제1종근린생활시설 (소매점)</td><td>228.21</td><td>69.03</td></tr>
+            <tr><td>1F</td><td>제1종근린생활시설 (의원)</td><td>217.01</td><td>65.65</td></tr>
+            <tr><td>B1</td><td>체육장 (탁구장)</td><td>360.45</td><td>109.04</td></tr>
+            <tr class="total"><td>합계</td><td>연면적 (B1~5F)</td><td>1,382.54</td><td>418.22</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">※ 임대 현황(전층 만실·3개층 명도 조건) 및 보증금·임대료 세부 내역은 공개 광고 기준이며, 실사 시 확인이 필요합니다.</p>
+    </div>
+  </section>
+
+  <section id="comp">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>선릉로 대로변 실거래 비교</h2>
+        <p>강남구청역 ~ 학동사거리 선릉로 대로변 5건 (2022~2026 국토부 실거래 · 탭해서 비교)</p>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="map-frame">
+            <img src="img/map_comp.png" alt="선릉로 대로변 실거래 위치 지도">
+          </div>
+          <p class="caption">S 본건 화일빌딩(240억) · ① 40-28 · ② 청담빌딩 · ③④ Cheongdam ONE · ⑤ 디자이너 크럽(구간 연접)</p>
+        </div>
+
+        <div>
+          <div class="comp-chips" id="compChips" role="tablist" aria-label="실거래 사례 선택"></div>
+          <div class="card comp-detail" id="compDetail"></div>
+          <div class="avg-banner">
+            선릉로 5건 평균 — 대지 평단 <strong>33,972만/평</strong> · 토지가액 <strong>31,057만/평</strong> · 공시 대비 204.0%
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="market">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>상권분석 · 활용 전략</h2>
+        <p>청담동 40-3 · 강남구청역 환승권역 공개 통계 기반 (2025~2026)</p>
+      </div>
+
+      <div class="mkt-grid">
+        <div class="mkt-card">
+          <div class="mkt-num">01 · 유동인구·역세권</div>
+          <h3>강남구청역 일 평균 53,093명</h3>
+          <p>인접 4개 역 중 최다(2026.11 서울 열린데이터광장). 아침 7~9시 하차가 승차의 <strong>9.7배</strong>인 전형적 출근·직장인 유입형 상권입니다.</p>
+        </div>
+        <div class="mkt-card">
+          <div class="mkt-num">02 · 배후 오피스·주거</div>
+          <h3>생활인구 4.94만 / 일</h3>
+          <p>청담동 주민 2.6만·점포 4,524곳·월매출 972.7억. 고소득 주거 배후와 강남 업무권역 수요가 맞닿아 있습니다.</p>
+        </div>
+        <div class="mkt-card">
+          <div class="mkt-num">03 · 주력 업종</div>
+          <h3>메디컬 · 뷰티 · 브랜드</h3>
+          <p>일반의원 61곳·치과 18곳·미용실 43곳·피부관리실 52곳. 청담동 월매출은 일반의류(+21.0%)·일반의원(+9.3%) 성장세입니다.</p>
+        </div>
+        <div class="mkt-card">
+          <div class="mkt-num">04 · 진입가 포지션</div>
+          <h3>선릉로 평균 대비 약 45% 낮음</h3>
+          <p>본건 240억(평당 <strong>1.72억</strong>) vs 선릉로 5건 토지 평단 <strong>3.11억</strong>. 공시지가 대비도 본건 156.0% vs 평균 204.0%로 낮은 진입 구간입니다.</p>
+        </div>
+      </div>
+
+      <div class="strat-list">
+        <div class="strat-item">
+          <h4>① 개발호재 요약</h4>
+          <p>영동대로 복합개발(2028.10 목표)·GTX-A 삼성역 무정차(2027.5~6월 예정)·현대차 GBC(2031년 말 목표, 직선 약 2.1km).</p>
+        </div>
+        <div class="strat-item">
+          <h4>② 적합 업종·임차인</h4>
+          <p>의원·치과·피부 클리닉(강남 의원 3년 생존율 93.8%), 뷰티·웰니스, 브랜드 플래그십·쇼룸 및 중소 법인 사옥.</p>
+        </div>
+        <div class="strat-item">
+          <h4>③ 자산 활용 전략</h4>
+          <p>명도 3개층 직접 실사용 + 잔여 층 임대로 보유비 상쇄, 리모델링 임대료 리세팅 및 한시 용적률 300%(2028.05.18까지) 검토.</p>
+        </div>
+      </div>
+      <p class="caption">출처: 서울 열린데이터광장(2026.11) · 서울시 상권분석서비스(2026 2Q) · 국토교통부 실거래가 · 건축HUB(2026.10) · 공개 매물 광고</p>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="contact-brand">
+        <span class="logo-bg"><img src="img/era_logo.png" alt="ERA Real Estate"></span>
+      </div>
+      <h2>매매 · 실사 문의</h2>
+      <p class="person">ERA 코리아 부동산중개법인 · 송민희 이사</p>
+    </div>
+    <div class="contact-btns">
+      <a class="c-btn primary" href="tel:0260035064">
+        <span>대표전화 연결</span>
+        <span>02-6003-5064</span>
+      </a>
+      <a class="c-btn secondary" href="tel:01090354048">
+        <span>담당자 직통</span>
+        <span>010-9035-4048</span>
+      </a>
+      <div class="c-btn secondary" role="text">
+        <span>이메일 문의</span>
+        <span>smh20235@erakorea.com</span>
+      </div>
+    </div>
+  </div>
+  <div class="legal">
+    (주)이알에이코리아부동산중개법인 · 서울 강남구 테헤란로 87길 21 동성빌딩 11·12층 · 등록번호 9250-8612 · 대표자 강부구<br>
+    상기 내용은 매도인의 진술 및 공개자료 기준이며 실제와 차이가 있을 수 있습니다.
+  </div>
+</footer>
+
+<div class="mobile-bar" aria-label="빠른 문의">
+  <a class="info" href="#comp">실거래 비교</a>
+  <a class="call" href="tel:0260035064">전화 문의</a>
+</div>
+
+<script>
+  // Map toggle
+  document.querySelectorAll('.seg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.seg button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('locMapImg').src = btn.dataset.map;
+      document.getElementById('locMapCap').textContent = btn.dataset.cap;
+    });
+  });
+
+  // Comparables data (exact verified figures from 화일빌딩 v3)
+  const comps = [
+    {
+      id: 'S', label: 'S 화일빌딩', subj: true,
+      name: '화일빌딩 (청담동 40-3)', addr: '선릉로 718', use: '제1종근린생활시설',
+      amt: '240.0억', date: '제안 기준', dist: '본건',
+      land: '139.72평', gfa: '418.22평', scale: 'B1/5F · RC',
+      lp: '17,177만', tp: '16,708만', pct: '156.0%', zone: '제3종일반주거'
+    },
+    {
+      id: '1', label: '① 40-28',
+      name: '명칭 없음 (청담동 40-28)', addr: '선릉로 712', use: '제2종근린생활시설',
+      amt: '131.0억', date: '2024.04.29', dist: '54m',
+      land: '70.66평', gfa: '191.00평', scale: 'B1/4F · 벽돌',
+      lp: '18,538만', tp: '18,373만', pct: '174.8%', zone: '제3종일반주거'
+    },
+    {
+      id: '2', label: '② 청담빌딩',
+      name: '청담빌딩 (청담동 41)', addr: '선릉로 704', use: '업무시설',
+      amt: '1,028.0억', date: '2022.08.30', dist: '126m',
+      land: '269.83평', gfa: '2,746.33평', scale: 'B4/12F · SRC',
+      lp: '38,098만', tp: '35,789만', pct: '260.8%', zone: '일반상업'
+    },
+    {
+      id: '3', label: '③ Cheongdam ONE',
+      name: 'Cheongdam ONE (청담동 1)', addr: '선릉로 762', use: '제1종근린생활시설',
+      amt: '1,103.1억', date: '2026.06.23', dist: '452m',
+      land: '240.55평', gfa: '2,117.08평', scale: 'B4/16F · RC',
+      lp: '45,858만', tp: '40,654만', pct: '216.6%', zone: '일반상업·제3종'
+    },
+    {
+      id: '4', label: '④ Cheongdam ONE',
+      name: 'Cheongdam ONE (청담동 1)', addr: '선릉로 762', use: '제1종근린생활시설',
+      amt: '1,103.1억', date: '2026.08.03', dist: '452m',
+      land: '240.55평', gfa: '2,117.08평', scale: 'B4/16F · RC',
+      lp: '45,858만', tp: '40,654만', pct: '216.6%', zone: '일반상업·제3종'
+    },
+    {
+      id: '5', label: '⑤ 디자이너 크럽',
+      name: '디자이너 크럽 (청담동 85-4)', addr: '선릉로 818', use: '제2종근린생활시설',
+      amt: '1,597.0억', date: '2026.06.30', dist: '643m (연접)',
+      land: '742.49평', gfa: '4,412.91평', scale: 'B4/6F · SRC',
+      lp: '21,509만', tp: '19,816만', pct: '151.1%', zone: '제3종일반주거'
+    }
+  ];
+
+  const chipsEl = document.getElementById('compChips');
+  const detailEl = document.getElementById('compDetail');
+
+  function renderComp(id) {
+    const c = comps.find(x => x.id === id) || comps[0];
+    document.querySelectorAll('.chip').forEach(b => b.classList.toggle('active', b.dataset.id === c.id));
+    detailEl.innerHTML = `
+      <div class="comp-detail-top">
+        <h3>${c.name}</h3>
+        <div class="amt">${c.amt}</div>
+      </div>
+      <div class="comp-grid">
+        <div class="cg-item"><div class="k">도로명</div><div class="v">${c.addr}</div></div>
+        <div class="cg-item"><div class="k">건축물 주용도</div><div class="v">${c.use}</div></div>
+        <div class="cg-item"><div class="k">계약일 · 거리</div><div class="v">${c.date} · ${c.dist}</div></div>
+        <div class="cg-item"><div class="k">대지면적</div><div class="v">${c.land}</div></div>
+        <div class="cg-item"><div class="k">연면적</div><div class="v">${c.gfa}</div></div>
+        <div class="cg-item"><div class="k">규모 · 구조</div><div class="v">${c.scale}</div></div>
+        <div class="cg-item"><div class="k">대지 평단</div><div class="v red">${c.lp}</div></div>
+        <div class="cg-item"><div class="k">토지가액 / 평</div><div class="v red">${c.tp}</div></div>
+        <div class="cg-item"><div class="k">공시지가 대비</div><div class="v navy">${c.pct}</div></div>
+      </div>
+    `;
+  }
+
+  comps.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (c.subj ? ' subj' : '');
+    b.dataset.id = c.id;
+    b.textContent = c.label;
+    b.addEventListener('click', () => renderComp(c.id));
+    chipsEl.appendChild(b);
+  });
+  renderComp('S');
+</script>
+</body>
+</html>
